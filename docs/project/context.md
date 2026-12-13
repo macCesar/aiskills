@@ -13,7 +13,7 @@ lib/                    ESM only — 12 modules, shared architecture with TiTool
   claude-plugin.js      marketplace-plugin detection (enabled AND cached)
   config.js             SKILLS, COMMANDS, paths, platform list
 skills/<name>/          SKILL.md + references/ + assets/
-skills/release/         explicit-only, cross-agent release workflow
+skills/repo-release/         explicit-only, cross-agent release workflow
 hooks/hooks.json
 .claude-plugin/         plugin.json + marketplace.json
 test/                   node:test suites
@@ -53,6 +53,14 @@ One row per stretch of work, not per session. Attribution comes from the `Co-Aut
 
 The two repos are the **same tool shipped twice with different payloads.** What differs is the content — the skills each one ships and TiTools' Titanium-specific slash commands. Everything a user touches to get that content installed, updated, diagnosed or removed is the same machinery: `install`, `update`, `auto-update`, `status`, `doctor`, `list`, `remove`, the `~/.agents/skills/` layout, the Claude Code symlink mirrors, the marketplace-plugin detection, the release checklist and the two-channel versioning.
 
+### Release skill aliases
+
+The canonical catalog controls menu entries and counts. Both engines use `SKILL_ALIASES` to install temporary forwarding entries alongside their target, including selective installs, updates and platform mirrors. Only the name mapping and historical content fingerprints differ. The previous Claude command and the temporary skill use separate paths. Local cleanup stays within the selected scope.
+
+Keep the aliases for one published version of each product. In the following release, record the outgoing alias digest in `PRE_ALIAS_DIGESTS`, remove the forwarding directory and mapping, move the old spelling to `LEGACY_SKILLS`, and test upgrades and removal again. Never remove a modified copy as part of that migration.
+
+Both release skills require explicit invocation and approval. Keep publication and recovery guidance equivalent. Native module manifests, builds, discovery and platform grouping belong to TiTools. General package versioning and private-repository policy belong to AISkills.
+
 ### The parity contract
 
 **Completion gate:** AGENTS.md § "Shared engine parity — mandatory completion
@@ -75,7 +83,7 @@ For this contract, the shared CLI CORE includes CLI entry behavior, common `lib/
 
 | | aiskills | TiTools |
 |---|---|---|
-| `skills/` | 15 general-purpose skills, including explicit-only `release` and `handoff` | 9 Titanium skills |
+| `skills/` | 16 general-purpose skills, including explicit-only `repo-release` and `handoff` | 14 Titanium skills |
 | `commands/` | none; the former `release` command is now a cross-agent skill | `ti-check`, `ti-new-screen`, `ti-audit` |
 | `agents/` | none | `ti-pro` |
 | Knowledge Index | **does not apply** — see below | yes — `titools sync`, `lib/commands/agents.js`, 9 functions in `utils.js` |

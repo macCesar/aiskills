@@ -1,3 +1,26 @@
+# Session checkpoint — 2026-12-13
+
+## Release workflows and migration
+
+Shared engine parity **verified** for the changed behavior in AISkills and TiTools. No package version, Git history, tag or publication changed. Preserve the pending Humaniza work in AISkills. The one-version compatibility window begins with each product's next published release.
+
+| Behavior | AISkills | TiTools |
+| --- | --- | --- |
+| Explicit primary skill and forwarding entry | `skills/repo-release` and `skills/release` | `skills/module-release` and `skills/ti-create-release` |
+| CLI help and registration | `bin/aiskills.js`, `lib/config.js` | `bin/titools.js`, `lib/config.js` |
+| Canonical counts, selection, copy/link and scoped cleanup | `lib/skill-aliases.js`, `lib/installer.js`, `lib/symlink.js`, `lib/cleanup.js` | Same paths and behavior |
+| Installation, migration, removal and diagnostics | `lib/commands/{skills,update,auto-update,uninstall,list,doctor}.js`, `lib/sync-installed.js` | Same paths and behavior |
+| Regression coverage | `test/skill-aliases.test.js`, `test/manifest.test.js`, command collision checks in `test/{claude-plugin,uninstall}.test.js` | Same alias and manifest coverage, legacy scope checks in `test/cleanup.test.js` |
+
+Both workflows require explicit invocation and approval of the consolidated plan and exact public copy. Their `references/publication.md` and `references/recovery.md` match. Compare remote tag commits, workflow owners and registry delivery before retrying. Product exceptions reflect the actual release units. AISkills handles package and versionless repositories and historical Claude command copies. TiTools handles platform manifests, ZIPs, discovery and read-only research routing through `ti-pro`, `ti-audit` and the Knowledge Index.
+
+## Verification
+
+- AISkills passed 154 focused Node tests. TiTools passed 160 including three native archive verifier tests with synthetic Android and Apple packages. Counts cover the installer, alias, manifest, plugin, CLI, automatic update, cleanup, list, uninstall and shared API cases. No failures or skips.
+- Changed JavaScript passed ESLint in each repository. Package dry runs included both entry points, policies, references and engine helpers and excluded private project files. YAML, relative links and Markdown fences were checked. The generated Titanium index lists the six canonical references.
+- Isolated upgrades from both pre-rename Git trees preserved coexistence. The original Claude command was removed, custom copies were preserved and local cleanup left home untouched. Verified global development links and Claude mirrors for both pairs. Canonical listings showed 16/16 and 14/14.
+- Reviewed 12 repository and 13 module scenarios against the workflow instructions. They are offline evaluation prompts, separate from the automated test counts. No live model evaluation, native compilation, external publication or CI run was performed.
+
 # Status — 2026-11-22
 
 **Phase:** GitHub release and npm publication recorded. **Session by:** Codex. **Branch:** main.

@@ -220,7 +220,7 @@ Every release that ships code or skill changes must bump **BOTH** version files 
 7. Push `main` + push the tag.
 8. Nothing by hand — pushing the tag triggers `.github/workflows/publish.yml`, which publishes to npm over trusted publishing (OIDC).
 
-The bundled explicit-only `release` skill automates steps 2–7 end-to-end (semver bump inference, CHANGELOG update, commit, tag, GitHub release). Invoke it as `/release` in Claude Code, `$release` in Codex, or by naming the skill explicitly in Gemini CLI; step 8 then happens on its own once the tag lands.
+The bundled explicit-only `repo-release` skill automates steps 2–7 end-to-end (semver bump inference, CHANGELOG update, commit, tag, GitHub release). Invoke it as `/repo-release` in Claude Code, `$repo-release` in Codex, or by naming the skill explicitly in Gemini CLI; step 8 then happens on its own once the tag lands.
 
 ### Precedent (do not repeat)
 

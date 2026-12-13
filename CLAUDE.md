@@ -12,7 +12,7 @@ Read `status.md` when resuming work. Do not import it at startup: it changes con
 
 ## What aiskills is
 
-- An npm CLI (`@maccesar/aiskills`) + Claude Code plugin marketplace that ships 14 general-purpose AI coding assistant skills (app-compliance, audit-codebase, handoff, humaniza, laravel-security-sweep, npm-supply-chain, refactoring-ui, release, seo-launch, session-log, stitch-showcase, store-screenshots, technical-demo-videos, vscode-extension-dev). `release` is explicit-only because it can commit, tag, push, and publish; `handoff` is explicit-only because it writes a file meant for one session.
+- An npm CLI (`@maccesar/aiskills`) + Claude Code plugin marketplace that ships 16 general-purpose AI coding assistant skills (app-compliance, articulos-de-blog, audit-codebase, handoff, humaniza, laravel-security-sweep, npm-supply-chain, refactoring-ui, repo-release, seo-launch, session-log, stitch-showcase, store-listing-optimization, store-screenshots, technical-demo-videos, vscode-extension-dev). `repo-release` is explicit-only because it can commit, tag, push, and publish; `handoff` is explicit-only because it writes a file meant for one session.
 - Distribution channels:
   - **npm**: `npm install -g @maccesar/aiskills` then `aiskills install` (works with Claude Code, Gemini CLI, Codex CLI).
   - **Claude Code plugin marketplace**: `/plugin marketplace add macCesar/aiskills` then `/plugin install aiskills@maccesar-aiskills` (Claude Code only).
@@ -33,7 +33,7 @@ Every release that ships code or skill changes must bump **BOTH** version files 
 7. Push `main` + push the tag.
 8. Nothing by hand — pushing the tag triggers `.github/workflows/publish.yml`, which publishes to npm over trusted publishing (OIDC).
 
-The bundled explicit-only `release` skill automates 2–7 end-to-end, and step 8 then happens on its own once the tag lands. There is no `npm publish` to run and no token stored anywhere: the workflow mints a short-lived OIDC credential that npm verifies against the trusted publisher registered for this package, and npm attaches provenance to the publish as a result. That registration names the workflow by filename, so renaming `publish.yml` breaks publishing until the trusted publisher on npmjs.com is updated to match.
+The bundled explicit-only `repo-release` skill automates 2–7 end-to-end, and step 8 then happens on its own once the tag lands. There is no `npm publish` to run and no token stored anywhere: the workflow mints a short-lived OIDC credential that npm verifies against the trusted publisher registered for this package, and npm attaches provenance to the publish as a result. That registration names the workflow by filename, so renaming `publish.yml` breaks publishing until the trusted publisher on npmjs.com is updated to match.
 
 Publishing by hand still works as a fallback, but it is interactive: since December 2025 `npm login` issues a two-hour session rather than a long-lived token, and each `npm publish` then needs a fresh OTP.
 
