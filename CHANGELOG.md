@@ -4,6 +4,27 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.32.0] - 2026-12-13
+
+### Added
+
+- `repo-release` checks for incomplete publications before planning a new version. It verifies remote tags, GitHub Actions runs, registry versions and downloadable artifacts. You can resume an interrupted release without repeating completed steps.
+- Humaniza now covers 30 Spanish writing patterns and nine editing modes, including informal messages, GitHub replies and migration guides. It uses writing samples to match the author's voice and preserves the original facts, tone and degree of certainty.
+- The CLI supports temporary skill aliases across installation, updates, removal and Claude Code marketplace integration.
+
+### Changed
+
+- The `release` skill is now `repo-release`. The previous name remains available for one release, with the same arguments and approval requirements.
+- Release plans include the complete proposed GitHub release notes, publication targets and verification steps before you approve them.
+- Updates preserve your selection of installed skills.
+
+### Fixed
+
+- Humaniza no longer shortens lists at the expense of information, forces human subjects into technical descriptions or introduces unsupported details in its editing examples.
+- Local cleanup leaves global installations untouched.
+- Relative symlinks resolve correctly when a parent directory is itself a symlink, including macOS temporary directories.
+- Skill migrations preserve unrelated or customized copies that occupy the same installation path.
+
 ## [1.31.0] - 2026-11-22
 
 ### Added

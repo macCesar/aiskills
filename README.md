@@ -8,7 +8,7 @@
 
 `aiskills` is a toolkit of curated skills for AI coding assistants. It provides skill files for Claude Code, Gemini CLI, or Codex CLI.
 
-Each skill is a small knowledge package: a `SKILL.md` file with YAML frontmatter plus optional references, scripts, and invocation policy. Most activate when a prompt matches; sensitive workflows such as `release` can require explicit invocation.
+Each skill is a small knowledge package: a `SKILL.md` file with YAML frontmatter plus optional references, scripts, and invocation policy. Most activate when a prompt matches; sensitive workflows such as `repo-release` can require explicit invocation.
 
 ---
 
@@ -80,7 +80,7 @@ All three platforms use the same Agent Skills format: a `SKILL.md` file with YAM
 | session-log                | Project            | Convention + 3 A/B rounds                       | 2 files              |
 | handoff                    | Project            | Disposable handoff after `/clear`               | 1 file               |
 | technical-demo-videos      | Video Production   | Reproducible macOS technical demos              | 9 guides + 4 scripts |
-| release                    | Publishing         | Portable, confirmation-gated workflow           | 1 file               |
+| repo-release               | Publishing         | Portable, confirmation-gated workflow           | 4 files              |
 | seo-launch                 | Web / SEO          | Head tags, share cards, server files            | 5 files              |
 | npm-supply-chain           | npm / CI           | npm and GitHub changelogs, 2025–2026            | 5 files              |
 
@@ -112,19 +112,19 @@ The workstation geometry and temporary-copy directory are configuration, not ass
 
 ---
 
-## Explicit-only release skill
+## Explicit-only repo-release skill
 
 End-to-end release janitor that works across project types: npm, Titanium (`tiapp.xml`), Composer, Cargo, CocoaPods, or versionless (git-tag-only) repos. **Designed for a dirty working tree** — it groups your uncommitted work into semantic commits, then ships the release on top.
 
-Unlike the other skills, `release` is never supposed to activate merely because a repository looks ready. Name it explicitly:
+Unlike the other skills, `repo-release` is never supposed to activate merely because a repository looks ready. Name it explicitly:
 
 | Platform    | Invocation                                                |
 | ----------- | --------------------------------------------------------- |
-| Claude Code | `/release [patch\|minor\|major]`                          |
-| Codex CLI   | `$release [patch\|minor\|major]`                          |
-| Gemini CLI  | `Use the release skill [with a patch\|minor\|major bump]` |
+| Claude Code | `/repo-release [patch\|minor\|major]`                          |
+| Codex CLI   | `$repo-release [patch\|minor\|major]`                          |
+| Gemini CLI  | `Use the repo-release skill [with a patch\|minor\|major bump]` |
 
-Codex carries platform-specific metadata that disables implicit invocation. Claude Code has its own equivalent frontmatter field, but adding it to this universal `SKILL.md` makes Codex reject the skill; the common body therefore enforces the boundary for Claude and Gemini: the prompt must name `release` before the workflow may proceed. Gemini still asks for activation consent. Every platform then stops again at the release plan and requires a second explicit confirmation before any mutation.
+Codex carries platform-specific metadata that disables implicit invocation. Claude Code has its own equivalent frontmatter field, but adding it to this universal `SKILL.md` makes Codex reject the skill; the common body therefore enforces the boundary for Claude and Gemini: the prompt must name `repo-release` before the workflow may proceed. Gemini still asks for activation consent. Every platform then stops again at the release plan and requires a second explicit confirmation before any mutation.
 
 When to use it:
 - You have weeks of work in the working tree (with maybe a few interim commits you made along the way) and want one workflow to clean everything into proper semantic commits and ship a release.
@@ -133,10 +133,10 @@ When to use it:
 
 Example prompts:
 ```
-/release
-/release minor
-$release major
-Use the release skill with a patch bump
+/repo-release
+/repo-release minor
+$repo-release major
+Use the repo-release skill with a patch bump
 ```
 
 How it works:
@@ -145,8 +145,8 @@ How it works:
 3. **Infer bump** — across the union of (existing commits since tag) + (proposed semantic commits): `BREAKING CHANGE` / `!:` → major, any `feat:` → minor, otherwise patch. An argument overrides.
 4. **Compose CHANGELOG** — promotes `[Unreleased]` if present, or generates a Keep-a-Changelog entry from the union of all commits being shipped.
 5. **Show one compact plan and stop** — header line, optional warnings, the N proposed commits with their files, the CHANGELOG entry, the release commit summary, the push/tag/release lines. If the current branch is not main/master, also offers to fast-forward merge or open a PR. **Waits for explicit confirmation.** You can ask it to merge, split, or skip any of the N commits before confirming.
-6. **Execute** — lands each semantic commit (one at a time, with explicit `git add <files>` per commit, never `git add -A`), then the release commit (bump + CHANGELOG + README), pushes the branch, tags, and creates the GitHub release via `gh`. Optionally fast-forward merges to main or opens a PR if you confirmed that mode.
-7. **Close the session note** — only when the repo has `docs/project/status.md`. After the publish is observed, it rewrites the notes following `session-log` with the release commit hash, the tag, the workflow outcome and the version the registry serves, then commits them as `docs(project): …` without a second ask, because the plan already announced it. When the file is absent it creates nothing.
+6. **Execute** — lands each semantic commit (one at a time, with explicit `git add <files>` per commit, never `git add -A`), then the release commit (bump + CHANGELOG + README), pushes the branch, tags, and creates the GitHub release via `gh` only if CI does not already create it. Optionally fast-forward merges to main or opens a PR if you confirmed that mode.
+7. **Close the session note** — only when the repo has `docs/project/status.md`. After the publish is observed, it rewrites the notes following `session-log` with the release commit hash, the tag, the workflow outcome and the version the registry serves, then commits them as `docs(project): …` only if the approved plan and project tracking rules allow it. Private notes stay private. When the file is absent it creates nothing.
 
 Confirmations:
 - `proceed` / `sí` / `commitea` → release on current branch only.
@@ -167,8 +167,11 @@ Hard restrictions:
 - Warns before creating the first tag or GitHub release in a public/internal repository.
 - Skips push / tag / release gracefully when the repo has no remote or `gh` is not installed.
 
+Before approval, review the complete public title and body, test and build plan, target branch, artifacts and automation. The workflow checks existing tags and incomplete publications first. It verifies the remote commit, release, workflow runs, registry and applicable artifact hashes without creating a second release when CI owns it.
+
 Distribution note:
-- The release workflow now ships through both installation options as one Agent Skill. The former Claude-only `commands/release.md` is removed automatically on the next `aiskills update` or `aiskills install`.
+- `release` forwards to `repo-release` for one published version, including existing bump arguments. Install either spelling through the canonical menu entry. Updating preserves the selected skills and installs both names. The following version retires the alias. A modified or unrelated copy at a migration path is preserved and reported. If an older updater installed only the forwarding entry, run `aiskills update` with the current CLI to restore the pair.
+- The release workflow now ships through both installation options as one Agent Skill. An unmodified copy of the former Claude-only `commands/release.md` is removed automatically on the next `aiskills update` or `aiskills install`.
 - If npm updates before an enabled Claude marketplace cache, the CLI keeps the old plugin command as the temporary `/release` provider and suppresses the new same-name mirror rather than creating a duplicate. Refresh with `/plugin marketplace update maccesar-aiskills`, run `aiskills install`, then `/reload-plugins` to finish the handoff to the skill.
 
 ## How skills work
@@ -183,7 +186,7 @@ Most skills activate based on what you ask. You can write prompts normally:
 
 The assistant reads the skill's `SKILL.md`, checks whether the request fits, and then loads the reference files for that skill. That keeps the answer tied to the source material.
 
-You do not normally need to name a skill explicitly. `release` is the deliberate exception because it can commit, tag, push, and publish; invoke it using the platform-specific form documented above.
+You do not normally need to name a skill explicitly. `repo-release` is the deliberate exception because it can commit, tag, push, and publish; invoke it using the platform-specific form documented above.
 
 ---
 
@@ -248,6 +251,8 @@ For articles about a service, the guide starts with a business problem and shows
 
 An editor for Spanish text (es-MX). Based on curated es-MX style rules and adapted techniques from Hardik Pandya's Stop Slop skill (cut filler, break formulaic structures, active voice, specificity, varied rhythm). It removes common AI writing patterns and rewrites the text so it sounds natural without changing the meaning.
 
+It also adapts techniques from [Humanizer](https://github.com/blader/humanizer) for Mexican Spanish. It uses writing samples to match the author’s voice, checks 30 patterns, and compares the rewrite with the original for changes in meaning. The Python scanner flags phrases for contextual review. Informal messages can stay unchanged.
+
 When it activates:
 - User asks to "humanize" a text in Spanish
 - User says the text "sounds like AI" or wants it removed
@@ -272,12 +277,15 @@ Available modes:
 | Emails        | Natural tone, appropriate to context |
 | Documentation | Clear, scannable, no redundancy      |
 | Posts / Essay | Personal voice, varied rhythm        |
+| Chats / Comments | Preserve informal phrasing and emotion |
+| Replies | Use thread context in GitHub, support and email |
+| Release notes / Migrations | Preserve changes, prerequisites and exceptions |
 
 Reference files:
 | File              | Topics                                                          |
 | ----------------- | --------------------------------------------------------------- |
 | ai-patterns-es.md | AI writing tics in Spanish: inflated phrases, filler, templates |
-| lexicon-es-mx.md  | Preferred es-MX vocabulary vs. Spain Spanish                    |
+| lexicon-es-mx.md  | es-MX vocabulary, chatbot phrases and ambiguous claims                    |
 | structures-es.md  | Structural patterns to avoid: binary contrasts, false agency... |
 | modes-es-mx.md    | Rules per mode (marketing, technical, support, etc.)            |
 | voice-es-mx.md    | How to add human voice: rhythm, concreteness, variety           |
@@ -289,7 +297,7 @@ Scope:
 - Respects the original register (tú/usted) unless asked to change
 - Keeps technical terms, brands, code, and proper names intact
 - Prefers es-MX: avoids Spain-specific words like "vosotros", "ordenador", "móvil"
-- Returns only the final text, no explanation (unless requested)
+- Returns only the final text for pasted prose unless a review is requested. For file edits, reads the current file in full, preserves code and metadata, and reports section coverage
 
 ---
 
@@ -441,7 +449,7 @@ There is no slash command, by design: a command and a skill doing the same job m
 Once the convention is installed, finding the notes no longer depends on the skill at all — the pointer in `CLAUDE.md`, `AGENTS.md` and `GEMINI.md` is what any assistant reads at startup.
 
 What it will not do:
-- Commit your work, tag, push, or write CHANGELOG entries — that is a release, and releasing assumes the work is finished, which is the opposite of why this exists. Use `/release` for that. The one commit it offers is its own files under `docs/project/`, so the record does not stay on one machine; inside a release that commit rides on the release confirmation.
+- Commit your work, tag, push, or write CHANGELOG entries — that is a release, and releasing assumes the work is finished, which is the opposite of why this exists. Use `/repo-release` for that. The one commit it offers is its own files under `docs/project/`, so the record does not stay on one machine; inside a release that commit rides on the release confirmation.
 - Edit your uncommitted code. It reports what it finds broken and leaves it alone.
 - Invent a completion percentage. Without a fixed denominator any number is made up, so it counts what is enumerable or describes status in words.
 - Write a token, a password or a client's private details into the files. They get committed, and a secret deleted in a later commit is still in the history — it records where the credential lives instead.
