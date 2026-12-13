@@ -1,5 +1,13 @@
 # Session checkpoint — 2026-12-13
 
+## AISkills 1.33.0 published
+
+Codex verified the stable [GitHub release](https://github.com/macCesar/aiskills/releases/tag/v1.33.0), its approved notes and the 1.33.0 plugin manifest on main. The annotated tag points to `8478e45b0fbe6f54d1832ad708f6587197362233`. The deprecated `release` alias still forwards to `repo-release`. No retirement date has been set.
+
+All 240 local tests and ESLint passed. [Publish to npm](https://github.com/macCesar/aiskills/actions/runs/49176378479) passed 239 tests, skipped one and published via OIDC. The new verifier retried while registry metadata propagated, then confirmed `@maccesar/aiskills@1.33.0` as latest, the tagged gitHead, all 195 file paths and sizes, SHA-512 and SHA-1 (`580f6086e445c92833bb643b378fe16f1224f1bd`) against the prepublication pack report.
+
+Shared installer parity verified in both checkouts. AISkills and TiTools use the same `lib/skill-aliases.js` and `test/skill-aliases.test.js` with product fingerprints in `lib/config.js`. All 11 alias cases passed in both repositories and TiTools passed focused ESLint. An isolated upgrade from the AISkills 1.32.0 npm archive updated both names, removed both on uninstall and preserved an edited alias. The extra alias fingerprint and revised deprecation wording are specific to AISkills because its forwarding skill changed. TiTools was checked without edits or publication.
+
 ## Release skill verification · 2026-12-13
 
 Codex updated AISkills `skills/repo-release` after the 1.32.0 and 5.6.0 releases. It routes reviews separately, retains explicit approval and adds the read-only `scripts/verify_npm.py` with a configurable ten-minute retry budget. Both skills' `references/publication.md` and `references/recovery.md` cover unresolved visibility and pending delivery after CI success. TiTools `skills/module-release` retains its native versioning, compilation and ZIP checks. The npm helper and its offline tests are specific to AISkills. No versions, tags, releases or alias retirement changed.
