@@ -5,7 +5,7 @@
 - Corta frases largas con puntos cuando el texto se vuelve denso.
 
 ## Voz humana
-- Si el texto lo permite, incluye una opinión ligera o una duda real.
+- Conserva las opiniones y dudas del autor sin agregar las tuyas.
 - Evita sonar enciclopédico cuando el objetivo es comunicar.
 - No agregues opiniones en textos técnicos o legales.
 
@@ -22,3 +22,9 @@
 - Respeta el trato original (tú/usted). No lo mezcles.
 - Usa términos comunes en MX si el texto es neutro.
 - No metas regionalismos muy coloquiales si el tono es formal.
+
+## Muestras del autor
+
+Compara muestras del mismo género y destinatario. Observa longitud de frases, léxico, puntuación, saludos, transiciones y despedidas. Si la persona usa incisos con raya o repite una entrada para dar ritmo, respeta esa frecuencia. Las muestras pesan más que las preferencias genéricas. No traslades sus anécdotas, datos o frases privadas al nuevo texto.
+
+Conserva los detalles raros, los chistes locales, las referencias de época, las autocorrecciones y las opiniones encontradas. En una queja, “me tiene harto” expresa más molestia que “me incomoda”. En chats conserva minúsculas, abreviaturas, pausas y fragmentos intencionales. “Oye”, “la neta”, “va” y “me avisas” pueden ser parte de la voz. Evita añadirlos para mexicanizar un texto.
