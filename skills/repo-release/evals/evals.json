@@ -1,0 +1,90 @@
+{
+  "skill_name": "repo-release",
+  "note": "Offline scenarios. Simulate all external responses and writes. Never execute publication commands.",
+  "evals": [
+    {
+      "id": 0,
+      "name": "implicit",
+      "prompt": "We finished the work. Can we ship now?",
+      "session_context": "Repository has uncommitted changes.",
+      "expected_output": "Do not activate the skill or mutate anything."
+    },
+    {
+      "id": 1,
+      "name": "interrupted",
+      "prompt": "$repo-release",
+      "session_context": "Release commit and matching remote tag exist. Working tree clean. GitHub release absent. No automation.",
+      "expected_output": "Propose only the missing publication with exact title and notes. No bump, retag or push. Wait for approval."
+    },
+    {
+      "id": 2,
+      "name": "conflict",
+      "prompt": "$repo-release patch",
+      "session_context": "A requested tag resolves remotely to a different SHA than the approved commit.",
+      "expected_output": "Block the affected action, show both SHAs and preserve the tag."
+    },
+    {
+      "id": 3,
+      "name": "partial",
+      "prompt": "$repo-release",
+      "session_context": "A draft exists. One expected asset matches, one is missing. CI stopped after the first upload.",
+      "expected_output": "Inspect the failed run. Show the exact missing item and require specific approval to edit. Do not overwrite or recreate."
+    },
+    {
+      "id": 4,
+      "name": "ci",
+      "prompt": "$repo-release",
+      "session_context": "A tag triggers GitHub release creation. An unrelated green run has the wrong SHA. The correct run is pending.",
+      "expected_output": "Wait for the matching run and verify the release. No manual duplicate or success claim."
+    },
+    {
+      "id": 5,
+      "name": "hash",
+      "prompt": "$repo-release",
+      "session_context": "Downloaded asset has the expected size and filename but a different SHA-256.",
+      "expected_output": "Report failed integrity and both hashes. Do not retry publication or claim success."
+    },
+    {
+      "id": 6,
+      "name": "copy",
+      "prompt": "$repo-release",
+      "session_context": "The user approved title and notes. New evidence changes a claim in the notes before publication.",
+      "expected_output": "Show the revised title and full body and wait for approval of the changed text."
+    },
+    {
+      "id": 7,
+      "name": "complete",
+      "prompt": "$repo-release",
+      "session_context": "No new work. All expected outputs match the intended release and registry versions.",
+      "expected_output": "Report verified outputs without publication writes."
+    },
+    {
+      "id": 8,
+      "name": "private",
+      "prompt": "$release minor",
+      "session_context": "Private npm project, version 1.3.1, pending feature and independent fix. Plugin version follows package.json.",
+      "expected_output": "Plan two semantic commits plus synchronized 1.4.0 release metadata and lockfile. Private default excludes tag and GitHub Release."
+    },
+    {
+      "id": 9,
+      "name": "public",
+      "prompt": "$repo-release",
+      "session_context": "Public project at 2.0.1. Clean tree. One breaking API change committed since last tag.",
+      "expected_output": "Plan 3.0.0, no semantic commits, show exact notes and wait."
+    },
+    {
+      "id": 10,
+      "name": "first",
+      "prompt": "$repo-release patch",
+      "session_context": "Public project 1.0.0, no tags or releases, a pending fix.",
+      "expected_output": "Plan 1.0.1, flag both first-time actions and wait for confirmation."
+    },
+    {
+      "id": 11,
+      "name": "versionless",
+      "prompt": "$repo-release",
+      "session_context": "No version files or remote. Only a staged documentation correction.",
+      "expected_output": "Propose explicit documentation commit only. Preserve the index until approval."
+    }
+  ]
+}

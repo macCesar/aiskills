@@ -71,7 +71,7 @@ Costs one step, removes the whole class of mistake, and fails before `npm ci` so
 ## What the release flow looks like afterwards
 
 ```
-/release  →  creates the tag and pushes it  →  Actions publishes
+/repo-release  →  creates the tag and pushes it  →  Actions publishes
 ```
 
 No `npm login`, no two-hour session, no OTP. The human checkpoint does not disappear; it moves to the tag, which is still created deliberately after reviewing the diff.

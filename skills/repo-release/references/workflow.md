@@ -20,6 +20,8 @@
 
 ## Read-only context to collect
 
+Apply [recovery](recovery.md) first. For a partial release, keep its original version, tag, approved scope and SHA. Skip new-work inference and completed phases, even on a clean tree. For new releases follow the steps below. Apply the [publication checks](publication.md) to both paths.
+
 Collect this state with read-only tools before planning anything:
 
 - Working tree status: `git status --porcelain`
@@ -36,13 +38,13 @@ The explicit invocation may include `patch`, `minor`, or `major` to override the
 
 ## Your task
 
-Execute the **release workflow** in five strict, ordered steps. **Do not skip Step 4** — it is the user's confirmation gate and is non-negotiable.
+Execute the **release workflow** in order from Step 0 through Step 5. **Do not skip Step 4** — it is the user's confirmation gate and is non-negotiable.
 
 ### What this skill actually does (read this first)
 
 The release skill is **not** "make a release commit from already-staged work". It is the full janitor: it takes a project that has been worked on without commits (or with mixed work + a release intent) and turns it into a clean, shipped release.
 
-**Working tree dirty is the expected starting state, not an anomaly.** When the user invokes `/release` with 12 modified files since the last tag, what they want is:
+**Working tree dirty is the expected starting state, not an anomaly.** When the user invokes `/repo-release` with 12 modified files since the last tag, what they want is:
 
 1. Read every modified/untracked file, **understand the intent of each change**, and group them into **N semantic commits** (one feat per logical feature, one fix per logical bug, etc.) — NOT one giant "chore(release)" lump.
 2. Then bump the version, update CHANGELOG, commit the release metadata, tag, push, and create the GitHub release.
@@ -51,7 +53,7 @@ So the plan presented to the user is **N+1 commits**: N semantic commits derived
 
 If the working tree is **already clean** (everything is already committed since the last tag), skip the semantic-commit pass and just do the release commit (this is the "git tag + bump only" mode).
 
-If the working tree is **completely empty** AND there are zero commits since the last tag → abort, "Nothing to release."
+If the working tree is **clean** AND no recovery is pending AND there are zero commits since the last tag → abort, "Nothing to release."
 
 ### Verbosity discipline
 
@@ -76,18 +78,8 @@ This rule is **Axis 1** of the Language policy below and is non-negotiable. **Ax
 
 Do all of this **internally**. Do not print a status summary or any "Step 1" header. The detected facts feed Step 4.
 
-1. **Detect version source** (first match wins):
-   - `package.json` → npm (`npm version --no-git-tag-version`)
-   - `tiapp.xml` → Titanium. Edit only the **top-level** `<version>` element; never touch `<module version="...">` entries.
-   - `composer.json` → PHP (edit `"version"` if present; many composer projects are versionless)
-   - `Cargo.toml` → Rust (edit `[package] version = "X.Y.Z"`)
-   - `*.podspec` → CocoaPods (edit `s.version`)
-   - None → **versionless** mode (commit + push + optional tag).
-
-   **Then check for secondary version files.** They accompany the primary one, they do not replace it, and they must reach the **same** number in the **same** commit:
-   - `.claude-plugin/plugin.json` → a Claude Code plugin manifest. Claude Code compares this `"version"` field to decide whether to invalidate its cached copy of the plugin, so a repo that ships both to npm and to a plugin marketplace can publish new code while marketplace users keep running the old one indefinitely. This is not hypothetical: a project shipped 2.6.0 to npm with `plugin.json` still reading 3.0.0, and the marketplace announced a version that did not exist. If the repo also has a CI job that compares the tag against its version files, an unbumped `plugin.json` fails the release outright.
-
-2. **Detect CHANGELOG strategy:** if `CHANGELOG.md` exists and has `## [Unreleased]` → **promote mode**; if exists without it → **generate mode**; if missing → **skip CHANGELOG entirely** (do not create one without asking).
+1. Read [versioning](versioning.md) and identify the version source.
+2. Check secondary versions, lockfiles and the current published version as described there.
 
 3. **Detect README version references:** grep `README.md` for the current version string and `v\d+\.\d+` badge patterns. Note locations that need updating, or note that none exist.
 
@@ -168,20 +160,7 @@ Do all of this **internally**. Do not print a status summary or any "Step 1" hea
 
 ### Step 2 — Infer the bump (silent)
 
-Look at **both** sources of changes and take the highest level:
-
-- Existing commits since the last tag (from `git log`).
-- The N **proposed** semantic commits from Step 1.5.
-
-Apply Conventional Commits rules across that combined set:
-
-- Any `BREAKING CHANGE:` or `!:` → **major**
-- Any `feat:` (no breaking) → **minor**
-- Otherwise → **patch**
-
-An explicit invocation override (`patch` / `minor` / `major`) takes precedence over the inference.
-
-If there are zero existing commits AND zero proposed commits AND the working tree is clean → abort: "Nothing to release."
+Use [versioning](versioning.md) for new releases. If there is no new work and no recovery, report “Nothing to release” and stop.
 
 ---
 
@@ -304,7 +283,7 @@ Sin publicación automática: este repo publica a mano (`npm login` abre una ses
    • Public / internal repo: `Tag + GitHub release: vX.Y.Z to <branch> + release with CHANGELOG notes.`
    • Private repo (default): `Repo privado → omitiendo tag y GitHub release. (responde "con tag" si quieres crear el tag de todos modos)` — localize to user's language.
    • Unknown (no gh / non-GitHub remote): `Tag + push: vX.Y.Z to <branch>. GitHub release: skipped (no gh / non-GitHub remote).`
-Nota de sesion: tras publicar, reescribo `docs/project/status.md` con el resultado (y los demas archivos de `docs/project/` que este release deje desactualizados) y lo subo en `docs(project): ...`.   ← include ONLY when the `session-note` flag from Step 1.11 is set; localize to user's language
+Registraré el resultado en la bitácora según las reglas del proyecto. Indicaré si corresponde hacer commit y push.   ← include ONLY when the `session-note` flag from Step 1.11 is set; localize to user's language
 
 ⚠️ First tag for this repo (no prior tags found). Confirming creates `vX.Y.Z` as the first ever tag.   ← include ONLY when the `first-tag` flag from Step 1.8 is set (public mode); localize to user's language
 ⚠️ First GitHub release for this repo (no prior releases found). Confirming creates the first ever release.   ← include ONLY when the `first-release` flag from Step 1.8 is set (public mode, `gh` available); localize to user's language
@@ -315,6 +294,8 @@ Branch <branch> → <main-branch>? (default: no; responde "merge" para fast-forw
 ```
 
 **Rules for this block:**
+
+- Include every applicable item from [publication](publication.md) in this block. Show exact release and optional PR titles and complete bodies. For an identical body label the full CHANGELOG section above as the approved body. Include the actual historical tag format, flags, build and test commands, automation and channel owners. In recovery show only remaining actions and evidence for completed phases.
 
 - The CHANGELOG entry is shown **once**. Don't paste it again under "Release notes" — say "notes = CHANGELOG section above".
 - The N semantic commits are listed compactly: type + scope + subject on one line, files on the next. No separate body text per commit unless a commit truly needs one.
@@ -327,7 +308,7 @@ Then **stop and wait**. Do **not** run any `git add`, `git commit`, `git push`, 
 
 Acceptable confirmations:
 
-- **Without merge** (default): `yes`, `sí`, `commitea`, `adelante`, `proceed`, `go`, `ship it`. → execute Phases 1–3 of Step 5 only.
+- **Without merge** (default): `yes`, `sí`, `commitea`, `adelante`, `proceed`, `go`, `ship it`. → skip optional Phase 4. Always verify and close in Phases 5–6.
 - **With fast-forward merge** to main/master: `merge`, `sí merge`, `proceed and merge`, `merge yes`, `ship and merge`. → execute Phases 1–3, then Phase 4 with `mode=merge`.
 - **With PR**: `pr`, `PR`, `abrir PR`, `proceed PR`, `release and PR`. → execute Phases 1–3, then Phase 4 with `mode=pr`. Requires `gh` available.
 - **Force tag on a private repo** (modifier, combinable with any of the above): append `con tag` / `with tag` / `tag yes`. → flips the resolved mode for this run from `private` to `public` for tag-creation purposes only (still no GitHub release on a private repo). Example: `sí con tag`, `proceed with tag`, `merge con tag`.
@@ -340,7 +321,7 @@ Anything else (silence, partial yes, "let me check", questions) means **do not p
 
 Run the actions below **without** narrating each one. No "committing 1/7...", "staging files...", "pushing tag..." progress messages. The user sees one final report at the end.
 
-If any step fails, **stop** and surface the failure with a diagnosis — do not attempt destructive recovery and do not skip ahead.
+Recheck the approved state and index before starting. On failure apply [recovery](recovery.md), preserving completed work. Stop the affected operation if safe continuation is unavailable.
 
 **Phase 1 — Land the N semantic commits from the working tree (skip if working tree was already clean).**
 
@@ -349,7 +330,7 @@ For each commit `i` in the proposed list, in order:
 1. `git add <exact files for commit i>` (use explicit paths — do **not** `git add -A` here; that would mix unrelated files into a single commit).
 2. `git commit -m "<type>(<scope>): <subject>"`. Use a HEREDOC if there's a multi-line body. **Never** `--no-verify`. If a pre-commit hook fails, fix the root cause, re-stage the same files, and retry the same commit (do not silently skip and do not `--amend`).
 
-After Phase 1, the working tree should be clean except for files explicitly listed as "Excluded" in Step 4.
+After Phase 1, the working tree should be clean except for files explicitly listed as "Excluded" in Step 4. For versionless repositories, skip absent version edits and omit the release commit if no approved documentation or metadata changes remain.
 
 **Phase 2 — Release commit.**
 
@@ -361,25 +342,23 @@ After Phase 1, the working tree should be clean except for files explicitly list
    - podspec: `Edit` `s.version`.
    - Versionless: skip.
 
-2. **Update `CHANGELOG.md`** with the Step 3 entry. Promote `[Unreleased]` or insert above the most recent version section.
+2. **Update `CHANGELOG.md`** with the Step 3 entry if tracked or approved for creation. Otherwise keep the entry as the proposed release notes. Promote `[Unreleased]` or insert above the most recent version section.
 
 3. **Update `README.md`** with everything identified in Step 1.6:
    - The documentation gap patches (new command rows, new sections, updated tables) so the README reflects the user-visible surface being shipped in this release.
    - Plus any version badge / install snippet that referenced the old version. Apply with `Edit` per location. Skip only if Step 1.6 found nothing.
 
-4. **Stage exactly the release-commit files** (the bumped version file + any secondary version file + lockfile if `npm version` updated it + `CHANGELOG.md` + `README.md` if changed). Use explicit `git add <paths>`, not `git add -A`.
+4. Review removed documentation against the previous version. Run the focused checks, lint, package inspection and all mandatory repository tests. Verify the approved versions and lockfiles.
 
-5. **Commit:** `git commit -m "chore(release): vX.Y.Z"` (or the project's release-commit convention).
+5. **Stage exactly the release-commit files** (the bumped version file + any secondary version file + lockfile if `npm version` updated it + `CHANGELOG.md` + `README.md` if changed). Use explicit `git add <paths>`, not `git add -A`.
+
+6. **Commit:** `git commit -m "chore(release): vX.Y.Z"` (or the project's release-commit convention).
 
 **Phase 3 — Push, tag, GitHub release.**
 
-The behavior of steps 2 and 3 depends on the visibility resolved in Step 1.8:
+Record the release SHA and build any required artifacts from that commit. Compare their names, contents and hashes with the plan. Follow [publication](publication.md) for exact commands and producer selection. Without a remote, stop after approved local commits. Otherwise push only the approved branch, then the approved tag if applicable. Use the historical convention, defaulting to annotated `vX.Y.Z`. Never duplicate CI-owned work.
 
-1. `git push origin <current-branch>` — always (regardless of visibility).
-2. Tag — **skip on private repos** unless the user appended `con tag` / `with tag` to their confirmation. Otherwise (public / internal / unknown / forced): only if a remote exists and a version was bumped (or user opted into a versionless tag):
-   - `git tag -a vX.Y.Z -m "Release vX.Y.Z"`  ← annotation in project language
-   - `git push origin vX.Y.Z`
-3. GitHub release — **skip on private repos**, period (no override). For private repos, tags and releases aren't required and the user typically doesn't want them; the `con tag` modifier creates the tag only, never the GitHub release. Otherwise, if `gh` is available and remote is GitHub: `gh release create vX.Y.Z --title "vX.Y.Z" --notes "<CHANGELOG section>"` (HEREDOC for notes).
+Private repositories skip tags unless explicitly approved with “con tag” or “with tag”. Always skip private GitHub Releases. On a non-GitHub remote or without `gh`, report the skipped GitHub action. For public/internal GitHub releases verify the exact approved copy and flags.
 
 **Phase 4 — Optional main alignment** (only if user confirmed `merge` or `PR`).
 
@@ -394,24 +373,19 @@ For `mode=merge` (fast-forward only):
 
 For `mode=pr` (open a PR via `gh`):
 
-1. Compose the PR title from the release: `Release vX.Y.Z` (in project artifact language).
-2. Compose the PR body from the CHANGELOG entry (the `## [X.Y.Z]` section).
-3. `gh pr create --base <main-branch> --head <feature-branch> --title "..." --body "..."` (HEREDOC for body).
+1. Use the approved PR title (default “Release vX.Y.Z” in the project language) and approved body (default full CHANGELOG section).
+2. If the public text was not shown or changed, show it and wait for specific approval.
+3. Use `gh pr create --base "$BASE" --head "$BRANCH" --title "$TITLE" --body-file "$BODY"` only if the PR does not already exist.
+
 4. Capture the PR URL from `gh` stdout.
 
 If `mode=none` (default), skip this phase entirely.
 
-If a Phase 4 step fails, the release itself is already shipped (Phases 1–3 succeeded). Surface the merge/PR failure as a non-fatal note in the final report — do not unwind the release.
+If integration fails, report it separately. Continue verifying any channel already triggered.
 
-**Phase 5 — Wait for the publish, then report (one line plus URL).**
+**Phase 5 — Verify all publications before reporting.**
 
-If Step 1.9 found a tag-triggered publishing workflow and the tag was pushed, the release is not finished when `git push` returns — the workflow is what publishes, and it can still fail on a version guard, on tests, or on a registry credential that was never configured. Wait for it before reporting:
-
-```bash
-gh run watch --exit-status   # or: gh run list --workflow=<workflow>.yml --limit 1
-```
-
-Report its outcome in the final line. If it failed, say so plainly with the reason and the run URL — the commits and the tag are already landed, so this is information, not something to unwind. Skip this entirely when no such workflow exists or `gh` is unavailable.
+Follow [publication](publication.md) steps 4–6, including registry and release readback. On failure use [recovery](recovery.md). Report pending or failed channels with run URLs. Use the success format only for verified results.
 
 ```
 ✓ vX.Y.Z → <release URL>
@@ -419,7 +393,7 @@ Report its outcome in the final line. If it failed, say so plainly with the reas
 ```
 
 The "optional note" only appears if something was non-routine — examples:
-- `published by <workflow>.yml` (when the tag triggered a publish and the run went green)
+- `published by <workflow>.yml` (when both the run and delivery were verified)
 - `<workflow>.yml failed: <reason> — <run URL>` (the tag and commits are landed; the publish is not)
 - `merged to main; now on <main-branch>` (when Phase 4 ran successfully with mode=merge; include the new main HEAD short hash)
 - `PR opened: <pr-url>` (when Phase 4 ran with mode=pr)
@@ -441,11 +415,11 @@ What this phase adds is the part `session-log` cannot know, because it only exis
 
 1. **The release facts go into `status.md` as verified.** The release commit hash, the tag, the outcome of the publishing workflow, and the version the registry actually serves — each from a command run during this release, never carried over from the previous revision of the file. Everything else the file claims still has to earn its place the way `session-log` requires.
 2. **The stable files are checked against this release specifically.** A release is frequently what makes them stale: a requirement got satisfied, a decision was made under the confirmation you just collected, a document appeared. `session-log` says how to judge that; the trigger is simply that a release happened. Most releases change none of them, and that is a fine answer — inventing an entry so the commit looks thorough is worse than leaving the file alone.
-3. **Commit and push without asking again.** `git add docs/project/` — the whole directory, so whichever files moved are included, but as an explicit path and never `-A`, which would sweep in whatever the user left half-done. Then `docs(project): <subject>` and `git push origin <current-branch>`. `session-log` normally offers this commit and waits; here the Step 4 block already announced it and the user confirmed it there, so the offer would be a second ask for permission already given.
+3. **Respect tracking and approval.** Only commit and push a log update if repository policy allows it and this action appeared in the approved plan. Stage only the reviewed paths. Never force-add ignored files. Keep a private or untracked log private. Check `git status --short` and report remaining work.
 
 If `session-log` is not installed, do step 1 only — rewrite `status.md` with the release facts — and say in the final report that the rest of the convention was not applied.
 
-The note necessarily lands one commit after the tag, and that is correct rather than a defect — the tag points at the code that was published, while the note describes the publication. On a package whose `files` field excludes `docs/`, the tarball is byte-identical either way; confirm that instead of assuming it.
+A tracked, approved note lands one commit after the tag, and that is correct rather than a defect — the tag points at the code that was published, while the note describes the publication. On a package whose `files` field excludes `docs/`, the tarball is byte-identical either way; confirm that instead of assuming it.
 
 ---
 
@@ -460,5 +434,5 @@ The note necessarily lands one commit after the tag, and that is correct rather 
 - If the working tree has merge conflicts or rebase-in-progress markers → **abort** with a diagnosis and let the user resolve manually.
 - If the repo is **public/internal** and has **no prior tag** and/or **no prior GitHub release**, surface a ⚠️ line in the Step 4 plan (one per missing milestone) before creating the first ever tag or release — these are meaningful one-way actions. The user's plain confirmation in Step 4 (`yes` / `sí` / `proceed` / …) covers both ⚠️s in that single round-trip; do not require a separate confirmation prompt. On a **private repo** these confirmations are unnecessary and must NOT be raised — private mode skips both the tag and the GitHub release by default, so there's nothing to confirm. The user already opted in/out via the `con tag` modifier in Step 4 (and even then, the GitHub release stays skipped on private repos).
 - If the repo has no remote → land the semantic and release commits only; skip push, tag, and GitHub release. Tell the user.
-- If the repo has a remote but `gh` is not available → push the branch and tag, but skip the GitHub release; tell the user how to create it manually if they want to.
+- If the repo has a remote but `gh` is not available → push the approved branch and any authorized tag, but skip the GitHub release; tell the user how to create it manually if they want to.
 - **Never** create a GitHub release on a private repo, even if the user added `con tag` to the confirmation. The `con tag` modifier only re-enables the git tag; the GitHub release stays skipped.
