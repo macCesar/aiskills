@@ -1,8 +1,16 @@
 # Session checkpoint — 2026-12-13
 
-## Release workflows and migration
+## AISkills 1.32.0 published
 
-Shared engine parity **verified** for the changed behavior in AISkills and TiTools. No package version, Git history, tag or publication changed. Preserve the pending Humaniza work in AISkills. The one-version compatibility window begins with each product's next published release.
+Codex verified the public stable [GitHub release](https://github.com/macCesar/aiskills/releases/tag/v1.32.0) and approved notes. The annotated tag points to `a79b0aad6f6debd17688199b0f74acf79c280428`. The release includes Humaniza’s expanded Spanish editing guidance, repo-release and its temporary release alias, and CLI migration fixes. The remote Claude plugin manifest reports 1.32.0.
+
+All 237 local tests and ESLint passed. [Publish to npm](https://github.com/macCesar/aiskills/actions/runs/49169432101) passed 236 tests and skipped one SVG export case. npm marked `@maccesar/aiskills@1.32.0` latest at 2026-12-13T22:00:51Z with the same gitHead. The registry archive initially returned 404 during propagation. By 22:04:52Z it downloaded successfully. SHA-512 matched registry integrity and the local pack dry run. SHA-1 matched CI and the registry (`44e1942ba777ca7e13455e61bf3efdd0742655d5`). All 194 packaged files matched the tag byte for byte.
+
+The alias window now covers AISkills 1.32.0. Retire `release` in the following version as described in context.md. TiTools has its own pending release and compatibility window.
+
+## Pre-release implementation evidence
+
+Shared engine parity **verified** for the changed behavior in AISkills and TiTools. The following checks covered both working trees before publication.
 
 | Behavior | AISkills | TiTools |
 | --- | --- | --- |
@@ -19,7 +27,7 @@ Both workflows require explicit invocation and approval of the consolidated plan
 - AISkills passed 154 focused Node tests. TiTools passed 160 including three native archive verifier tests with synthetic Android and Apple packages. Counts cover the installer, alias, manifest, plugin, CLI, automatic update, cleanup, list, uninstall and shared API cases. No failures or skips.
 - Changed JavaScript passed ESLint in each repository. Package dry runs included both entry points, policies, references and engine helpers and excluded private project files. YAML, relative links and Markdown fences were checked. The generated Titanium index lists the six canonical references.
 - Isolated upgrades from both pre-rename Git trees preserved coexistence. The original Claude command was removed, custom copies were preserved and local cleanup left home untouched. Verified global development links and Claude mirrors for both pairs. Canonical listings showed 16/16 and 14/14.
-- Reviewed 12 repository and 13 module scenarios against the workflow instructions. They are offline evaluation prompts, separate from the automated test counts. No live model evaluation, native compilation, external publication or CI run was performed.
+- Reviewed 12 repository and 13 module scenarios against the workflow instructions. They are offline evaluation prompts, separate from the automated test counts. These offline checks did not run a live model or compile native modules. AISkills publication checks are recorded above.
 
 # Status — 2026-11-22
 
