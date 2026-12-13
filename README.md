@@ -80,7 +80,7 @@ All three platforms use the same Agent Skills format: a `SKILL.md` file with YAM
 | session-log                | Project            | Convention + 3 A/B rounds                       | 2 files              |
 | handoff                    | Project            | Disposable handoff after `/clear`               | 1 file               |
 | technical-demo-videos      | Video Production   | Reproducible macOS technical demos              | 9 guides + 4 scripts |
-| repo-release               | Publishing         | Portable, confirmation-gated workflow           | 4 files              |
+| repo-release               | Publishing         | Portable, confirmation-gated workflow           | 4 guides + npm verifier |
 | seo-launch                 | Web / SEO          | Head tags, share cards, server files            | 5 files              |
 | npm-supply-chain           | npm / CI           | npm and GitHub changelogs, 2025–2026            | 5 files              |
 
@@ -165,12 +165,14 @@ Hard restrictions:
 - Never `--force-push`, `--amend` published commits, or `--no-verify`.
 - Aborts on merge conflicts or rebase-in-progress.
 - Warns before creating the first tag or GitHub release in a public/internal repository.
-- Skips push / tag / release gracefully when the repo has no remote or `gh` is not installed.
+- Without a remote, keep the approved commits local. Without `gh`, skip manual GitHub publication. If GitHub visibility remains unknown after a second lookup, defer visibility-dependent actions, including any push that would publish through CI.
 
 Before approval, review the complete public title and body, test and build plan, target branch, artifacts and automation. The workflow checks existing tags and incomplete publications first. It verifies the remote commit, release, workflow runs, registry and applicable artifact hashes without creating a second release when CI owns it.
 
+For public npm packages, the [read-only verifier](skills/repo-release/references/publication.md#npm-verification) compares the registry version, distribution tag, available commit, archive digests and files with the approved build. It retries delayed reads for up to ten minutes by default. A timeout leaves verification pending and never triggers another publish. Python 3 is optional. The same checks can be performed manually.
+
 Distribution note:
-- `release` forwards to `repo-release` for one published version, including existing bump arguments. Install either spelling through the canonical menu entry. Updating preserves the selected skills and installs both names. The following version retires the alias. A modified or unrelated copy at a migration path is preserved and reported. If an older updater installed only the forwarding entry, run `aiskills update` with the current CLI to restore the pair.
+- The deprecated `release` alias continues to forward to `repo-release`, including existing bump arguments. Install either spelling through the canonical menu entry. Updating preserves the selected skills and installs both names. No retirement date has been set. A modified or unrelated copy at a migration path is preserved and reported. If an older updater installed only the forwarding entry, run `aiskills update` with the current CLI to restore the pair.
 - The release workflow now ships through both installation options as one Agent Skill. An unmodified copy of the former Claude-only `commands/release.md` is removed automatically on the next `aiskills update` or `aiskills install`.
 - If npm updates before an enabled Claude marketplace cache, the CLI keeps the old plugin command as the temporary `/release` provider and suppresses the new same-name mirror rather than creating a duplicate. Refresh with `/plugin marketplace update maccesar-aiskills`, run `aiskills install`, then `/reload-plugins` to finish the handoff to the skill.
 

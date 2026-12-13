@@ -4,6 +4,24 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.33.0] - 2026-12-13
+
+### Added
+
+- `repo-release` includes a read-only npm verifier that compares the published package with the approved build. It checks the version, distribution tag, commit when available, SHA-512 and SHA-1 digests, and archive contents.
+- The verifier retries delayed registry and archive responses for up to ten minutes by default. You can change the timeout or perform the checks manually without Python.
+
+### Changed
+
+- Release readiness reviews end with findings. Preparing a release still requires explicit invocation and approval of the proposed actions and public text.
+- If GitHub repository visibility cannot be confirmed, the workflow defers publication and any push that would trigger it.
+- When CI succeeds but the package is not yet available, the workflow reports verification as pending and retries only the outstanding checks.
+- The deprecated `release` alias remains available to give users more time to migrate to `repo-release`.
+
+### Fixed
+
+- Skill migrations recognize unmodified copies of `repo-release` from version 1.32.0 and preserve customized installations.
+
 ## [1.32.0] - 2026-12-13
 
 ### Added
