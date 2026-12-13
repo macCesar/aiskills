@@ -57,7 +57,7 @@ The two repos are the **same tool shipped twice with different payloads.** What 
 
 The canonical catalog controls menu entries and counts. Both engines use `SKILL_ALIASES` to install temporary forwarding entries alongside their target, including selective installs, updates and platform mirrors. Only the name mapping and historical content fingerprints differ. The previous Claude command and the temporary skill use separate paths. Local cleanup stays within the selected scope.
 
-Keep the aliases for one published version of each product. In the following release, record the outgoing alias digest in `PRE_ALIAS_DIGESTS`, remove the forwarding directory and mapping, move the old spelling to `LEGACY_SKILLS`, and test upgrades and removal again. Never remove a modified copy as part of that migration.
+AISkills keeps the deprecated `release` alias available beyond 1.32.0. No retirement date has been set. TiTools manages its own transition separately. When retiring an alias, record the outgoing alias digest in `PRE_ALIAS_DIGESTS`, remove the forwarding directory and mapping, move the old spelling to `LEGACY_SKILLS`, and test upgrades and removal again. Never remove a modified copy as part of that migration.
 
 Both release skills require explicit invocation and approval. Keep publication and recovery guidance equivalent. Native module manifests, builds, discovery and platform grouping belong to TiTools. General package versioning and private-repository policy belong to AISkills.
 

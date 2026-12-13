@@ -21,7 +21,7 @@ program
   .name('aiskills')
   .description('AI Skills CLI - Manage skills for AI coding assistants (Claude Code, Gemini CLI, Codex CLI)')
   .version(PACKAGE_VERSION)
-  .addHelpText('after', '\nRelease skill: $repo-release (deprecated alias for one version: $release)');
+  .addHelpText('after', '\nRelease skill: $repo-release (deprecated alias: $release)');
 
 // List command
 program

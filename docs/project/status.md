@@ -1,12 +1,20 @@
 # Session checkpoint — 2026-12-13
 
+## Release skill verification · 2026-12-13
+
+Codex updated AISkills `skills/repo-release` after the 1.32.0 and 5.6.0 releases. It routes reviews separately, retains explicit approval and adds the read-only `scripts/verify_npm.py` with a configurable ten-minute retry budget. Both skills' `references/publication.md` and `references/recovery.md` cover unresolved visibility and pending delivery after CI success. TiTools `skills/module-release` retains its native versioning, compilation and ZIP checks. The npm helper and its offline tests are specific to AISkills. No versions, tags, releases or alias retirement changed.
+
+Shared installer parity verified. Both repos register their own published canonical digest in `lib/config.js` and test preservation of edited copies in `test/skill-aliases.test.js`. Isolated installations using the npm archives for AISkills 1.32.0 and TiTools 5.6.0 accepted the exact skills, refused edited copies and kept both names. Focused Node tests passed in AISkills (114) and TiTools (122), including manifest dry packs and installation. ESLint on changed JS, skill validation, relative links, anchors and fences passed in both.
+
+The npm helper matched all 271 files and both digests against the saved TiTools 5.6.0 pack report. Five offline Python cases cover retries, mismatches and deadlines. The AISkills catalog now has 18 release scenarios. An independent simulation checked four requests covering a delayed tarball, failed visibility lookups, a missing GitHub release and a review without a remote. No live publication was attempted. Alias retirement remains a separate decision for each product.
+
 ## AISkills 1.32.0 published
 
 Codex verified the public stable [GitHub release](https://github.com/macCesar/aiskills/releases/tag/v1.32.0) and approved notes. The annotated tag points to `a79b0aad6f6debd17688199b0f74acf79c280428`. The release includes Humaniza’s expanded Spanish editing guidance, repo-release and its temporary release alias, and CLI migration fixes. The remote Claude plugin manifest reports 1.32.0.
 
 All 237 local tests and ESLint passed. [Publish to npm](https://github.com/macCesar/aiskills/actions/runs/49169432101) passed 236 tests and skipped one SVG export case. npm marked `@maccesar/aiskills@1.32.0` latest at 2026-12-13T22:00:51Z with the same gitHead. The registry archive initially returned 404 during propagation. By 22:04:52Z it downloaded successfully. SHA-512 matched registry integrity and the local pack dry run. SHA-1 matched CI and the registry (`44e1942ba777ca7e13455e61bf3efdd0742655d5`). All 194 packaged files matched the tag byte for byte.
 
-The alias window now covers AISkills 1.32.0. Retire `release` in the following version as described in context.md. TiTools has its own pending release and compatibility window.
+AISkills 1.32.0 introduced the deprecated `release` alias. It remains available in 1.33.0. TiTools has its own compatibility window.
 
 ## Pre-release implementation evidence
 

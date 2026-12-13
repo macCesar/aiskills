@@ -1,6 +1,6 @@
 ---
 name: release
-description: 'Use only when the user explicitly invokes $release, /release or the release skill by name. Deprecated for one version. Prefer repo-release.'
+description: 'Use only when the user explicitly invokes $release, /release or the release skill by name. Deprecated. Prefer repo-release.'
 ---
 
 # Compatibility alias for repo-release
