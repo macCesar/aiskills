@@ -1,7 +1,7 @@
 # Repository versioning
 
 1. **Detect version source** (first match wins):
-   - `package.json` → npm (`npm version --no-git-tag-version`)
+   - `package.json` → npm (`npm version "$VERSION" --no-git-tag-version`)
    - `tiapp.xml` → Titanium. Edit only the **top-level** `<version>` element; never touch `<module version="...">` entries.
    - `composer.json` → PHP (edit `"version"` if present; many composer projects are versionless)
    - `Cargo.toml` → Rust (edit `[package] version = "X.Y.Z"`)
@@ -9,7 +9,7 @@
    - None → **versionless** mode (commit + push + optional tag).
 
    **Then check for secondary version files.** They accompany the primary one, they do not replace it, and they must reach the **same** number in the **same** commit:
-   - `.claude-plugin/plugin.json` → a Claude Code plugin manifest. Claude Code compares this `"version"` field to decide whether to invalidate its cached copy of the plugin, so a repo that ships both to npm and to a plugin marketplace can publish new code while marketplace users keep running the old one indefinitely. This is not hypothetical: a project shipped 2.6.0 to npm with `plugin.json` still reading 3.0.0, and the marketplace announced a version that did not exist. If the repo also has a CI job that compares the tag against its version files, an unbumped `plugin.json` fails the release outright.
+   - `.claude-plugin/plugin.json` → a Claude Code plugin manifest. Claude Code compares this `"version"` field to decide whether to invalidate its cached copy of the plugin, so a repo that ships both to npm and to a plugin marketplace can publish new code while marketplace users keep running the old one indefinitely.
 
 2. **Detect CHANGELOG strategy:** if `CHANGELOG.md` exists and has `## [Unreleased]` → **promote mode**; if exists without it → **generate mode**; if missing → **skip CHANGELOG entirely** (do not create one without asking).
 
@@ -18,7 +18,7 @@
 Look at **both** sources of changes and take the highest level:
 
 - Existing commits since the last tag (from `git log`).
-- The N **proposed** semantic commits from Step 1.5.
+- The N **proposed** semantic commits from the working tree.
 
 Apply Conventional Commits rules across that combined set:
 

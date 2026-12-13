@@ -224,6 +224,7 @@ describe('everything that ships is in the npm files allowlist', () => {
     });
     const [packed] = Object.values(JSON.parse(stdout));
     const paths = new Set(packed.files.map(file => file.path));
+    assert.ok(paths.has('skills/repo-release/scripts/verify_npm.py'));
     for (const [alias, target] of Object.entries(SKILL_ALIASES)) {
       for (const name of [alias, target]) {
         assert.ok(paths.has(`skills/${name}/SKILL.md`));

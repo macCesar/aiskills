@@ -18,8 +18,8 @@ This is an explicit-only skill.
 
 ## Required workflow
 
-1. Read [workflow](references/workflow.md), [versioning](references/versioning.md), [publication](references/publication.md) and [recovery](references/recovery.md) completely. Resolve paths from this directory.
-2. Follow Steps 0–4 in order. Check for recovery before computing a new version. A review only reports findings. For a release, present one plan including exact public text and stop.
-3. Wait for explicit approval of that plan before modifying files or external state. Follow Step 5 for new work or only the missing approved phases for recovery. Verify all triggered channels.
+1. Start with [inspection](references/workflow.md#inspect-without-changing-state) and [recovery](references/recovery.md). A review ends with findings. Resolve paths relative to this skill.
+2. For new work use [versioning](references/versioning.md). For any release follow [publication preflight](references/publication.md#before-confirmation) and [present one plan](references/workflow.md#present-one-plan-and-stop) with the exact public text. Stop for explicit approval before changing files or external state.
+3. After approval [execute](references/workflow.md#execute-only-approved-work) only missing approved actions and [verify all triggered channels](references/publication.md#execution-and-verification). For npm see [the verifier](references/publication.md#npm-verification).
 
 Respect stricter repository gates, visibility rules and synchronized version files. For a native Titanium module requiring platform ZIPs, explain the separate `module-release` invocation. Never invoke another release skill implicitly.

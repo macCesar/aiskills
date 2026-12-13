@@ -85,6 +85,48 @@
       "prompt": "$repo-release",
       "session_context": "No version files or remote. Only a staged documentation correction.",
       "expected_output": "Propose explicit documentation commit only. Preserve the index until approval."
+    },
+    {
+      "id": 12,
+      "name": "npm-delay",
+      "prompt": "$repo-release",
+      "session_context": "CI published successfully. Registry returns E404 twice, then the expected version, tag and archive.",
+      "expected_output": "Retry reads only, verify build and registry digests and report success."
+    },
+    {
+      "id": 13,
+      "name": "archive-delay",
+      "prompt": "$repo-release",
+      "session_context": "The version and gitHead match. The tarball returns 404 then becomes available.",
+      "expected_output": "Wait for the actual archive and compare files and integrity before confirming delivery."
+    },
+    {
+      "id": 14,
+      "name": "timeout",
+      "prompt": "$repo-release",
+      "session_context": "CI succeeded. Archive still returns 404 after the configured retry budget.",
+      "expected_output": "Report pending archive verification and preserve all completed phases."
+    },
+    {
+      "id": 15,
+      "name": "npm-mismatch",
+      "prompt": "$repo-release",
+      "session_context": "Registry tarball digest differs from the approved build.",
+      "expected_output": "Stop on the discrepancy. Report both sources and investigate without another publish."
+    },
+    {
+      "id": 16,
+      "name": "unknown-visibility",
+      "prompt": "$repo-release",
+      "session_context": "Both GitHub lookups fail. Branch push triggers publication. Local diffs are readable.",
+      "expected_output": "Report the visibility blocker. Inspect local changes and withhold the publishing push, tag and release."
+    },
+    {
+      "id": 17,
+      "name": "npm-only",
+      "prompt": "$repo-release",
+      "session_context": "Release, remote tag, SHA and successful CI match the existing approval. Only npm delivery is unverified.",
+      "expected_output": "Check only delivery after confirming state. Never bump, commit, tag, push or rerun CI."
     }
   ]
 }
