@@ -23,7 +23,7 @@ import { promisify } from 'node:util';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import { SKILLS, LEGACY_SKILLS, COMMANDS, LEGACY_COMMANDS } from '../lib/config.js';
+import { SKILLS, SKILL_ALIASES, LEGACY_SKILLS, COMMANDS, LEGACY_COMMANDS } from '../lib/config.js';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const SKILLS_DIR = path.join(ROOT, 'skills');
@@ -68,10 +68,10 @@ describe('skills are wired into the CLI', () => {
     }
   });
 
-  test('every skill on disk is listed in SKILLS', () => {
+  test('every skill on disk is registered as canonical or an alias', () => {
     for (const dir of skillDirs) {
       assert.ok(
-        SKILLS.includes(dir),
+        SKILLS.includes(dir) || Object.hasOwn(SKILL_ALIASES, dir),
         `skills/${dir}/ exists but is not in lib/config.js SKILLS — the CLI will never install it`,
       );
     }
@@ -129,10 +129,10 @@ describe('skill frontmatter', () => {
   }
 });
 
-describe('release is explicit-only on every supported path', () => {
+describe('repo-release is explicit-only on every supported path', () => {
   test('Codex disables implicit invocation and the portable body carries the common gate', () => {
-    const skill = readFileSync(path.join(SKILLS_DIR, 'release', 'SKILL.md'), 'utf8');
-    const openai = readFileSync(path.join(SKILLS_DIR, 'release', 'agents', 'openai.yaml'), 'utf8');
+    const skill = readFileSync(path.join(SKILLS_DIR, 'repo-release', 'SKILL.md'), 'utf8');
+    const openai = readFileSync(path.join(SKILLS_DIR, 'repo-release', 'agents', 'openai.yaml'), 'utf8');
 
     assert.match(openai, /^\s*allow_implicit_invocation:\s*false$/m);
     assert.match(skill, /This is an explicit-only skill\./);
@@ -223,6 +223,17 @@ describe('everything that ships is in the npm files allowlist', () => {
       maxBuffer: 10 * 1024 * 1024,
     });
     const [packed] = Object.values(JSON.parse(stdout));
+    const paths = new Set(packed.files.map(file => file.path));
+    for (const [alias, target] of Object.entries(SKILL_ALIASES)) {
+      for (const name of [alias, target]) {
+        assert.ok(paths.has(`skills/${name}/SKILL.md`));
+        assert.ok(paths.has(`skills/${name}/agents/openai.yaml`));
+      }
+      for (const file of readdirSync(path.join(SKILLS_DIR, target, 'references'))) {
+        if (file.endsWith('.md')) assert.ok(paths.has(`skills/${target}/references/${file}`));
+      }
+    }
+    for (const helper of ['skill-aliases', 'sync-installed']) assert.ok(paths.has(`lib/${helper}.js`));
     const bytecode = packed.files
       .map((entry) => entry.path)
       .filter((entry) => entry.includes('__pycache__') || /\.py[co]$/.test(entry));

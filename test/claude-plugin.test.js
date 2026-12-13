@@ -246,7 +246,7 @@ describe('installCommands', () => {
     }
   });
 
-  test('removes the legacy /release command during the migration', async () => {
+  test('preserves a customized /release command during migration', async () => {
     const base = makeHome();
     const commandsDir = path.join(base, '.claude', 'commands');
     mkdirSync(commandsDir, { recursive: true });
@@ -256,8 +256,8 @@ describe('installCommands', () => {
     process.env.HOME = base;
     try {
       const result = await installCommands(REPO_ROOT, base);
-      assert.ok(result.removed.includes('release'));
-      assert.equal(existsSync(path.join(commandsDir, 'release.md')), false);
+      assert.ok(result.failed.includes('release'));
+      assert.equal(existsSync(path.join(commandsDir, 'release.md')), true);
     } finally {
       if (originalHome === undefined) delete process.env.HOME;
       else process.env.HOME = originalHome;

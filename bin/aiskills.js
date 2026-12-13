@@ -20,7 +20,8 @@ const program = new Command();
 program
   .name('aiskills')
   .description('AI Skills CLI - Manage skills for AI coding assistants (Claude Code, Gemini CLI, Codex CLI)')
-  .version(PACKAGE_VERSION);
+  .version(PACKAGE_VERSION)
+  .addHelpText('after', '\nRelease skill: $repo-release (deprecated alias for one version: $release)');
 
 // List command
 program

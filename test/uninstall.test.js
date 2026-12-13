@@ -59,7 +59,7 @@ test('remove --local: home mirror selection removes home links and preserves pro
   assert.ok(existsSync(join(f.cwd, '.claude', 'skills', SKILLS[0])));
 });
 
-test('remove --local: project command selection preserves the home copy', async t => {
+test('remove --local: project command selection preserves a customized retired command and the home copy', async t => {
   const f = await fixture(t, ['commands-project']);
   const command = [...COMMANDS, ...LEGACY_COMMANDS][0];
   assert.ok(command, 'fixture needs a current or retired command');
@@ -69,7 +69,7 @@ test('remove --local: project command selection preserves the home copy', async 
   }
   await f.remove();
   assert.ok((await f.choices()).some(choice => choice.value === 'commands-project'));
-  assert.equal(existsSync(join(f.cwd, '.claude', 'commands', `${command}.md`)), false);
+  assert.equal(existsSync(join(f.cwd, '.claude', 'commands', `${command}.md`)), true);
   assert.ok(existsSync(join(f.home, '.claude', 'commands', `${command}.md`)));
 });
 
