@@ -73,6 +73,8 @@ class MacVsCodeRecording:
     self.display_number = int(display_number)
     self.temp_root = None
     self.project = None
+    self._owned_copy = None
+    self._owned_helpers = None
     self.window_slug = None
     self.capture = None
     self.drag_helper = None
@@ -115,11 +117,15 @@ class MacVsCodeRecording:
 
   def create_copy(self):
     copies_root = self.copies_root
+    if self.source_project == copies_root or self.source_project in copies_root.parents:
+      raise RuntimeError('copies directory must be outside the source project')
     copies_root.mkdir(parents=True, exist_ok=True)
     if not copies_root.is_dir():
       raise RuntimeError(f'recording copies folder not found: {copies_root}')
     self.temp_root = Path(tempfile.mkdtemp(prefix=f'{self.slug}-recording.'))
+    self._owned_helpers = self.temp_root
     self.project = Path(tempfile.mkdtemp(prefix=f'{self.slug}.', dir=copies_root))
+    self._owned_copy = self.project
     self.window_slug = self.project.name
     shutil.copytree(self.source_project, self.project, dirs_exist_ok=True)
     self.drag_helper = self.temp_root / 'drag'
@@ -418,10 +424,10 @@ end repeat
         self.targeted('keystroke "w" using {command down, shift down}')
       except Exception:
         pass
-    if self.project:
+    if self._owned_copy:
       time.sleep(0.8)
-      shutil.rmtree(self.project, ignore_errors=True)
+      shutil.rmtree(self._owned_copy, ignore_errors=True)
       time.sleep(0.4)
-      shutil.rmtree(self.project, ignore_errors=True)
-    if self.temp_root:
-      shutil.rmtree(self.temp_root, ignore_errors=True)
+      shutil.rmtree(self._owned_copy, ignore_errors=True)
+    if self._owned_helpers:
+      shutil.rmtree(self._owned_helpers, ignore_errors=True)

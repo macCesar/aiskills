@@ -93,7 +93,7 @@ After the plan is approved, generate one permanent recorder and its data under t
 The recorder must:
 
 - accept or derive the source project path without embedding a random temporary path;
-- create a fresh disposable copy for every take unless the workflow genuinely requires the original; select a short, dedicated copies directory from the recipe, `TECHNICAL_DEMO_COPIES_ROOT`, or the runtime default, append a random slug, and keep helpers in a separate system-temp directory so printed absolute paths remain readable;
+- respect the project’s copy policy. If copies are prohibited, use the existing workspace only for authorized actions, account for automatic sync, and avoid the copy-based preparation helper. Otherwise, create a fresh disposable copy for every take unless the workflow genuinely requires the original. For disposable copies, select a short, dedicated copies directory from the recipe, `TECHNICAL_DEMO_COPIES_ROOT`, or the runtime default, append a random slug, and keep helpers in a separate system-temp directory so printed absolute paths remain readable;
 - verify preconditions before opening applications;
 - prepare the initial frame before capture begins;
 - identify and assert the exact target window before every UI action block;
@@ -115,7 +115,7 @@ Do all setup outside the recording: open the isolated project window, arrange pa
 
 When a simulator or emulator is needed only for a later proof beat, boot it, wait for readiness, warm the build, and terminate any previously running copy of the demonstrated app without activating the simulator window. Bring that app to the foreground only at the scheduled recorded action. This keeps preparation invisible and avoids leaving an old runtime state on screen.
 
-After capture, perform only inexpensive structural checks: confirm that capture exited, the video and event log exist, and the disposable copy was removed. Then ask the user how the take looked before extracting frames, building contact sheets, transcribing, or performing detailed visual analysis. The user watched the live sequence and is the primary first reviewer.
+After capture, perform only inexpensive structural checks: confirm that capture exited, the video and event log exist, and any disposable copy was removed. Then ask the user how the take looked before extracting frames, building contact sheets, transcribing, or performing detailed visual analysis. The user watched the live sequence and is the primary first reviewer.
 
 Inspect frames only when the user requests it, reports a specific problem that needs diagnosis, or could not watch the take. Correct confirmed automation defects by editing the same recorder and creating a new take. Do not generate final narration for a rejected take.
 

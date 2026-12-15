@@ -317,3 +317,29 @@ describe('technical-demo-videos is portable and complete', () => {
     assert.match(skill, /wait for explicit authorization/)
   })
 })
+
+test('recording cleanup preserves an existing workspace and rejects recursive copies', t => {
+  const runtime = path.join(SKILL, 'scripts', 'recording_runtime.py')
+  const root = mkdtempSync(path.join(os.tmpdir(), 'demo-source-'))
+  t.after(() => rmSync(root, { recursive: true, force: true }))
+  writeFileSync(path.join(root, 'original'), 'preserve')
+  execFileSync('python3', ['-B', '-c', `
+from pathlib import Path
+import sys
+sys.path.insert(0, str(Path(sys.argv[1]).parent))
+from recording_runtime import MacVsCodeRecording
+root = Path(sys.argv[2])
+take = MacVsCodeRecording(root, root / 'demo.mov', root / 'log.json', 'demo', copies_root=root / 'copies')
+take.project = root
+take.temp_root = root
+take.cleanup()
+assert (root / 'original').read_text() == 'preserve'
+try:
+    take.create_copy()
+except RuntimeError as error:
+    assert 'outside' in str(error)
+else:
+    raise AssertionError('recursive copy allowed')
+assert not (root / 'copies').exists()
+`, runtime, root])
+})
