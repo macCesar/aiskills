@@ -24,7 +24,7 @@ npmjs.com → the package → **Settings → Trusted Publisher → GitHub Action
 
 **Only the package owner can do this**, interactively, with 2FA. It is one of the operations 2FA-bypass tokens lost in July 2026 [source: authentication.md]. Hand over the exact field values; do not attempt it on their behalf.
 
-If the package is configured as *"Require two-factor authentication and disallow tokens"*, leave that setting alone. Whether it coexists with OIDC publishing is not established here.
+If the package is configured as *"Require two-factor authentication and disallow tokens"*, leave that setting alone. [npm documents](https://docs.npmjs.com/trusted-publishers/) that this restriction blocks traditional publish tokens and allows configured OIDC publishers.
 
 ## 4. Test the guard before trusting it
 

@@ -22,16 +22,16 @@ grep -rl "secrets\." .github/workflows/       # which workflows reference any se
 npm whoami                                    # 401 means the local session or token is dead
 ```
 
-A secret that appears in `gh secret list` and in no workflow is orphaned. Names and timestamps are enough to establish that; the value is never needed and must never be printed.
+An unreferenced secret is a candidate for review. Check reusable workflows, inherited secrets and computed names before calling it unused. Never print a value.
 
 ## Whether a workflow publishes, and how
 
 ```bash
-grep -l "npm publish" .github/workflows/*.yml
-grep -n "id-token\|NODE_AUTH_TOKEN\|NPM_TOKEN" .github/workflows/*.yml
+git grep -l -E "npm (stage )?publish" -- .github/workflows/
+git grep -l -E "id-token|NODE_AUTH_TOKEN|NPM_TOKEN" -- .github/workflows/
 ```
 
-`id-token: write` present and no token reference means OIDC. A `NODE_AUTH_TOKEN` or `NPM_TOKEN` reference means token auth, regardless of what the file is named or what a comment claims.
+These searches identify tracked candidate files only. Check untracked workflows separately. Confirm effective job permissions and the credential scope on the actual publish step. A token used only to install private dependencies can coexist with OIDC publishing. Confirm the recorded publisher and run before drawing conclusions. See [trusted publishing](trusted-publishing.md).
 
 ## The registry, not the CLI cache
 
@@ -50,7 +50,7 @@ For a scoped package the URL encodes the slash: `https://registry.npmjs.org/@mac
 npm view <pkg> --json | python3 -c "import json,sys; d=json.load(sys.stdin); print(d.get('dist',{}).get('attestations'))"
 ```
 
-The visual signal is stronger and takes one glance: on npmjs.com, the package's version list shows **`GitHub Actions`** in the publisher column where a manually published package shows a username. That is trusted publishing made visible — npm recorded that a workflow identified by OIDC uploaded the package — and it is what backs the provenance badge.
+On npmjs.com check the publisher column for **`GitHub Actions`** and correlate the exact version with its workflow run. Query the version explicitly using `npm view <pkg>@<version> dist.attestations --json --prefer-online`. Check the linked build and commit separately. Missing provenance alone cannot establish token authentication. Review [eligibility](trusted-publishing.md).
 
 ## The workflow run behind a tag
 

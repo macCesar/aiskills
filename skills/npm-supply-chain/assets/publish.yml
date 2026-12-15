@@ -24,8 +24,7 @@ jobs:
         with:
           node-version: '24' # trusted publishing needs Node >= 22.14.0 and npm >= 11.5.1
           registry-url: 'https://registry.npmjs.org'
-          # No NODE_AUTH_TOKEN anywhere: setting it puts the publish back on token
-          # auth and gives up provenance.
+          # Scope any private dependency read token to the install step only.
 
       # A tag and a manifest can disagree, and npm would publish the manifest's
       # version under a tag that says something else. This fails before npm ci, so
@@ -46,6 +45,6 @@ jobs:
 
       - run: npm test
 
-      # npm attaches provenance automatically when the publish is authenticated by
-      # OIDC: the published version links back to this commit and this run.
+      # Default provenance requires a public package and public repository.
+      # This template assumes direct publish permission.
       - run: npm publish

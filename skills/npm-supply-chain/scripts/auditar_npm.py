@@ -302,7 +302,8 @@ def revisar_workflows(proyecto: Path, r: Reporte) -> None:
         )
         return
 
-    publicadores = [f for f in archivos if "npm publish" in sin_comentarios(leer_texto(f))]
+    publish = re.compile(r"\bnpm[ \t]+(?:stage[ \t]+)?publish\b(?!-)")
+    publicadores = [f for f in archivos if publish.search(sin_comentarios(leer_texto(f)))]
     if not publicadores:
         r.add(
             FALTA,
@@ -315,22 +316,25 @@ def revisar_workflows(proyecto: Path, r: Reporte) -> None:
         texto = sin_comentarios(leer_texto(archivo))
         nombre = archivo.name
 
+        if re.search(r"\bnpm[ \t]+stage[ \t]+publish\b(?!-)", texto):
+            r.add(INFO, f"{nombre}: staged publish", "requires maintainer approval before registry release")
+
         oidc = re.search(r"^\s*id-token:\s*write", texto, re.M)
         token = re.search(r"NODE_AUTH_TOKEN|NPM_TOKEN|secrets\.\w*NPM", texto)
 
         if oidc and not token:
-            r.add(OK, f"{nombre}: OIDC", "trusted publishing, no stored secret")
+            r.add(OK, f"{nombre}: OIDC", "OIDC permission present, verify publisher registration and job scope")
         elif oidc and token:
             r.add(
                 REVISAR,
                 f"{nombre}: OIDC and a token",
-                "a token reference puts the publish back on token auth and drops provenance",
+                "check token scope (private install vs publish) and verify OIDC in the run",
             )
         elif token:
             r.add(
                 FALTA,
                 f"{nombre}: token auth",
-                "long-lived credential; 2FA-bypass tokens lose direct publish ~Jan 2027",
+                "check whether this credential reaches the publish step and verify its permissions",
             )
         else:
             r.add(REVISAR, f"{nombre}: no visible credential", "check how it authenticates")

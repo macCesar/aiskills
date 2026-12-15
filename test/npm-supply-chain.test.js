@@ -135,6 +135,17 @@ describe('the auditor tells a healthy repo from a broken one', () => {
     }
   });
 
+  test('a private install token does not prove which identity published', () => {
+    const dir = fixture((dest) => writeFileSync(dest, readFileSync(TEMPLATE, 'utf8').replace('run: npm ci', 'run: npm ci\n        env:\n          NODE_AUTH_TOKEN: ${{ secrets.READ_ONLY }}')));
+    try {
+      const result = run([SCRIPT, dir, '--no-network']);
+      assert.match(result.stdout, /check token scope/);
+      assert.doesNotMatch(result.stdout, /drops provenance/);
+    } finally {
+      rmSync(dir, { recursive: true, force: true });
+    }
+  });
+
   test('a token-auth workflow is reported as a finding', () => {
     const dir = fixture((dest) =>
       writeFileSync(
@@ -190,6 +201,17 @@ describe('the workflow template', () => {
     const source = readFileSync(TEMPLATE, 'utf8');
     const uncommented = source.replace(/^\s*#.*$/gm, '').replace(/\s#.*$/gm, '');
     assert.match(uncommented, /id-token:\s*write/, 'without id-token: write there is no OIDC token to mint');
-    assert.doesNotMatch(uncommented, /NODE_AUTH_TOKEN|secrets\./, 'a token reference drops the publish back to token auth');
+    assert.doesNotMatch(uncommented, /NODE_AUTH_TOKEN|secrets\./, 'the public-dependency template should need no token');
   });
+});
+
+test('staged publication remains pending maintainer approval', () => {
+  const dir = fixture((dest) => writeFileSync(dest, readFileSync(TEMPLATE, 'utf8').replace('run: npm publish', 'run: npm stage publish')));
+  try {
+    const result = run([SCRIPT, dir, '--no-network']);
+    assert.doesNotMatch(result.stdout, /no workflow runs npm publish/);
+    assert.match(result.stdout, /maintainer approval/);
+  } finally {
+    rmSync(dir, { recursive: true, force: true });
+  }
 });

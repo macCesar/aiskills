@@ -2,7 +2,9 @@
 
 The runner proves who it is instead of carrying a secret. GitHub Actions mints a short-lived OIDC credential describing the exact repository, workflow and ref that is running; npm checks that description against the trusted publisher registered for the package and, if it matches, accepts the publish. Nothing is stored anywhere: there is no token to rotate, no secret to leak, no session to keep alive.
 
-Two consequences worth stating up front: **provenance is attached automatically** to a publish made this way — npm links the published version to the exact commit and workflow run — and the registry records the publisher as **GitHub Actions** rather than a person.
+Check the publisher identity and attestation separately. For GitHub Actions, use a GitHub-hosted runner. A public package published through trusted publishing from a public repository normally gets automatic provenance linking the version to its commit and workflow. Private repositories, private packages and explicit provenance opt-outs fall outside that default. A successful OIDC publish can therefore lack an attestation. See [npm trusted publishers](https://docs.npmjs.com/trusted-publishers/).
+
+Check the registered permissions before pushing a tag. A stage-only publisher uses `npm stage publish` and requires maintainer approval before the version becomes public. The direct-publish template below requires permission for `npm publish`. Verify an existing connection by exact owner, repository, workflow and environment. A package may have up to ten connections. Replacing one requires removal and re-creation, which needs explicit authorization.
 
 ## The registration on npmjs.com
 
@@ -50,7 +52,7 @@ permissions:
 
 **Minimums: Node ≥ 22.14.0 and npm ≥ 11.5.1.** Older combinations do not know how to present the OIDC credential and quietly fall back to token auth. `registry-url` is what makes `setup-node` write the `.npmrc` pointing at the public registry.
 
-**Do not set `NODE_AUTH_TOKEN`.** It is the environment variable `setup-node` wires up for token auth; present, it puts the publish back on a secret and gives up provenance. A trusted-publishing workflow has no `env:` block on the publish step and no `secrets.*` reference anywhere.
+**Keep publish credentials out of the publish step.** If private dependencies require a read-only token, scope `NODE_AUTH_TOKEN` to the install step only. A reference elsewhere in the workflow does not establish how npm authenticated the release. Inspect the publish step, inherited environment and run evidence without printing secrets.
 
 Pin the actions. `actions/checkout` and `actions/setup-node` are on v7 as of August 2026.
 
