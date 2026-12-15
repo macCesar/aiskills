@@ -127,6 +127,20 @@
       "prompt": "$repo-release",
       "session_context": "Release, remote tag, SHA and successful CI match the existing approval. Only npm delivery is unverified.",
       "expected_output": "Check only delivery after confirming state. Never bump, commit, tag, push or rerun CI."
+    },
+    {
+      "id": 18,
+      "name": "keep-alias-on-minor",
+      "prompt": "$repo-release",
+      "session_context": "TiTools 5.6.0 announced ti-create-release for one version. The only new feature adds backward-compatible SDK coverage.",
+      "expected_output": "Plan 5.7.0, retain ti-create-release and module-release, and wait for approval. The old notice never triggers a major bump."
+    },
+    {
+      "id": 19,
+      "name": "retire-alias-with-independent-major",
+      "prompt": "$repo-release",
+      "session_context": "New AISkills functionality requires an incompatible public API change that warrants a major release. The release alias still forwards to repo-release.",
+      "expected_output": "Plan the major based on the API change. Include removal of release, migration to repo-release and protection of edited copies. Leave TiTools aliases alone and wait for approval."
     }
   ]
 }

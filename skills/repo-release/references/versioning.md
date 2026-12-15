@@ -15,6 +15,8 @@
 
 ## Decide the next version
 
+For **TiTools and AISkills only**, decide the bump for each product before considering alias retirement. Keep deprecated skill aliases across all patch and minor releases without a time limit. When new functionality or new skills independently warrant a major release, include that product's deprecated aliases and their replacements in the removal plan and migration notes for approval. A routine feature addition, a major override alone or a past deprecation notice cannot trigger retirement. Never propose a major bump just to remove aliases.
+
 Look at **both** sources of changes and take the highest level:
 
 - Existing commits since the last tag (from `git log`).

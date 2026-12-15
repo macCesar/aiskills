@@ -11,7 +11,7 @@ Publish a repository only through an explicit, reviewable authorization sequence
 
 This is an explicit-only skill.
 
-- Proceed only when the user's current request names `$repo-release`, `/repo-release`, or the `repo-release` skill itself or its temporary explicit alias `release`.
+- Proceed only when the user's current request names `$repo-release`, `/repo-release`, or the `repo-release` skill itself or its deprecated alias `release`.
 - A generic request that merely discusses releases, versions, tags, publishing, or a repository that looks ready is not an invocation. Stop and tell the user how to invoke the skill.
 - Invoking the skill authorizes read-only analysis and a release plan. It does not authorize commits, tags, pushes, package publication, GitHub releases, merges, or pull requests.
 - Accept an optional `patch`, `minor`, or `major` override from the invocation. Otherwise infer the bump from the repository changes.
