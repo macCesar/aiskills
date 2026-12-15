@@ -24,7 +24,7 @@ Read the references for the requested deliverables before recommending dimension
 | Google listing experiments, variants, metrics and applying results | [google-experiments.md](references/google-experiments.md) |
 | Recording/editing/exporting store video, FFmpeg recipes and video QA | [video-production.md](references/video-production.md) |
 | Apple In-App Events or Google Promotional Content images/animation/video | [promotion-and-events.md](references/promotion-and-events.md) |
-| Google icons, TV/Wear/Automotive/XR, Play Shorts or AI declarations | [google-additional-assets.md](references/google-additional-assets.md) |
+| Google icons, foldables, TV/Wear/Automotive/XR, Play Shorts or AI declarations | [google-additional-assets.md](references/google-additional-assets.md) |
 | Art direction, story, typography, composition | [design.md](references/design.md) |
 | New Android/iOS captures | [capture.md](references/capture.md) |
 | Export, packaging, technical and visual QA | [delivery.md](references/delivery.md) |

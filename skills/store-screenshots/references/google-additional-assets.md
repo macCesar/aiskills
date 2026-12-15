@@ -18,6 +18,18 @@ Reopen the actual device section for watch faces, TV screenshots, Automotive cat
 
 For the Play icon use the full square artwork; Google applies its mask and shadow, so do not bake them in. Keep original vectors/layers and review recognition at small size. Consult [icon design specifications](https://developer.android.com/distribute/google-play/resources/icon-design-specifications). The bundled `artwork.py` exports/checks opaque RGB PNGs: **it is not a compliant alpha-preserving Play-icon exporter/validator**. Use an appropriate image tool, inspect actual bit depth/color/alpha, decode the file and check dimensions/bytes without silently flattening it. Native launcher/icon-catalog work needs the app's own build workflow.
 
+## Foldables
+
+Checked 2026-12-14 against [Google Play screenshot requirements](https://support.google.com/googleplay/android-developer/answer/9866151?hl=en) and [listing setup](https://support.google.com/googleplay/android-developer/answer/9859152?hl=en). For the optional Foldable Screenshots slot prepare 3–8 PNG or JPEG files, at most 8 MB each, with both edges in the 960–3840 px range. Inspect the actual adaptive UI in each posture. Avoid stretching, letterboxing or repurposing a framed phone capture.
+
+| Required view in the set | App | Game |
+| --- | --- | --- |
+| Square inner screen | 1:1 | 1:1 |
+| Wide inner screen | 4:3 landscape | 4:3 landscape or 3:4 portrait |
+| Folded outer screen | 10:16 portrait | 16:10 landscape or 10:16 portrait |
+
+Include one of each view. Match the game's primary orientation. For example, an app can demonstrate all three with 1440 × 1440, 1920 × 1440 and 1200 × 1920 captures. For up to five extra views, Google lists 1:1, 4:3, 3:4, 10:16, 16:10, 9:16 and 16:9. Play uses phone screenshots for the standard phone-shaped outside of the square foldable. Verify that slot too. Capture using the Android Emulator profiles for 1:1 and 4:3 inner displays and check adaptive quality separately before claiming badge eligibility.
+
 ## Play Shorts
 
 Current access is limited to selected partners and availability to the US; verify eligibility in the actual console before promising reach. Play Shorts is a direct-video workflow, separate from the normal listing's YouTube URL. From Grow users → Store presence → Play Shorts, upload files, choose audio/subtitle language metadata and finish. New uploads go through Play Console, not Drive; older Drive submissions were migrated.

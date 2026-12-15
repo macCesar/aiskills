@@ -18,13 +18,13 @@ export function activate(context: vscode.ExtensionContext) {
   context.subscriptions.push(
     watcher,
     watcher.onDidCreate((uri) => {
-      console.log(`Created: ${uri.fsPath}`);
+      console.log(`Created: ${uri.path}`);
     }),
     watcher.onDidChange((uri) => {
-      console.log(`Changed: ${uri.fsPath}`);
+      console.log(`Changed: ${uri.path}`);
     }),
     watcher.onDidDelete((uri) => {
-      console.log(`Deleted: ${uri.fsPath}`);
+      console.log(`Deleted: ${uri.path}`);
     }),
   );
 }

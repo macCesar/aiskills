@@ -7,10 +7,12 @@ Verified 2026-10-17 against [Google's preview asset requirements and recommendat
 | Destination | Requirements |
 | --- | --- |
 | Feature graphic | Required; 1024 × 500; JPEG or 24-bit PNG without alpha |
-| General screenshots | At least 2 across supported device types; up to 8 per type; JPEG or 24-bit PNG without alpha; each dimension 320–3840; longest at most twice shortest |
+| General screenshots | At least 2 across supported device types, up to 8 per type. JPEG or 24-bit PNG without alpha. Each dimension 320–3840. For standard phones and tablets the longer edge can be up to 2.3 times the shorter edge |
+| Phone slot | 2–8 images, up to 8 MB each. Include 9:16 portrait, 16:9 landscape or both |
+| Foldable slot | Separate [inner and outer display requirements](google-additional-assets.md#foldables) for apps and games |
 | Large-screen section (tablet/Chromebook) | Specifies minimum 4 captures; 1080–7680 px; 16:9 landscape or 9:16 portrait; no added text outside the core app experience |
 
-The large-screen section differs from the general limits. Record the precise slot's rules rather than rejecting every image over 3840 or applying 7680 to phones. Google labels additional screenshot conditions for recommendation eligibility: apps need four, games three, at 16:9 ≥1920 × 1080 or 9:16 ≥1080 × 1920. These are distinct from baseline publication requirements.
+Screenshot limits rechecked 2026-12-14 in the [device sections and content guidelines](https://support.google.com/googleplay/android-developer/answer/9866151?hl=en). The large-screen section differs from the general limits. Record the precise slot's rules rather than rejecting every image over 3840 or applying 7680 to phones. Google labels additional screenshot conditions for recommendation eligibility: apps need four, games three, at 16:9 ≥1920 × 1080 or 9:16 ≥1080 × 1920. These are distinct from baseline publication requirements.
 
 Play uses feature graphics, screenshots and previews on several surfaces, including search. Its documented listing workflow does not define separate Apple-style Header and Search Results upload slots. Recompose the same brand source for the 1024 × 500 graphic; do not resize/stretch an Apple universal image into it. The feature graphic can serve as the preview-video cover, so review central play-button overlap, edge cropping, and focal-point placement using Google's linked cutoff-zone diagrams. Do not invent fixed safe margins.
 

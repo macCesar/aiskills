@@ -155,15 +155,17 @@ documents.onDidChangeContent((event) => {
 });
 ```
 
-Diagnostic structure:
+Example diagnostic in the server module
 
 ```typescript
-{
+import { DiagnosticSeverity, type Diagnostic } from 'vscode-languageserver/node';
+
+const diagnostic: Diagnostic = {
   severity: DiagnosticSeverity.Error, // Error | Warning | Information | Hint
   range: { start: { line: 0, character: 0 }, end: { line: 0, character: 10 } },
   message: 'Unexpected token',
   source: 'my-lang',
-}
+};
 ```
 
 ## Anti-Patterns

@@ -23,6 +23,7 @@ The SKILL.md alone is an **index** of references. The detail you need to give ac
 | withProgress, cancellation tokens | [references/api-progress.md](references/api-progress.md) |
 | FileSystemWatcher, Diagnostics, OutputChannel, ContextKeys, TextDocumentContentProvider, disposable lifecycle | [references/api-additional.md](references/api-additional.md) |
 | Activation events, project structure, layered architecture, testing | [references/architecture.md](references/architecture.md) |
+| Restricted Mode, running workspace code, virtual folders, multi-root URIs | [references/architecture.md](references/architecture.md#workspace-trust-and-virtual-resources) and [references/package-json-schema.md](references/package-json-schema.md) |
 | `contributes`, `activationEvents`, `engines`, `scripts`, `keybindings`, esbuild config | [references/package-json-schema.md](references/package-json-schema.md) |
 | Marketplace publishing, vsce, Open VSX, CI/CD, `.vscodeignore`, versioning | [references/publishing.md](references/publishing.md) |
 | Language Server Protocol, `vscode-languageclient`, server lifecycle, capabilities, diagnostics | [references/lsp.md](references/lsp.md) |
@@ -84,9 +85,9 @@ VS Code Extension API documentation (https://code.visualstudio.com/api)
 
 ### Lazy Activation
 - Use `activationEvents` in `package.json` to defer activation
-- Since VS Code 1.74+, commands in `contributes.commands` auto-generate `onCommand:` events
-- Prefer specific events (`onLanguage:python`, `onView:myTreeView`) over `*`
-- See `references/package-json-schema.md` for full activationEvents reference
+- Check which contributions generate activation events at the minimum supported VS Code version. These include commands and views starting in 1.74.
+- Prefer specific events such as `onLanguage:python` for a language contributed by another extension. Avoid redundant events and broad `*` activation.
+- See `references/package-json-schema.md` for activation choices and the official event list
 
 ### Disposable Management
 - Push ALL subscriptions to `context.subscriptions` in `activate()`

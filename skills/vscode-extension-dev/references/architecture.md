@@ -12,6 +12,7 @@ Layered architecture, project structure, and testing strategy for VS Code extens
 - [Extension Entry Point Pattern](#extension-entry-point-pattern)
 - [Extension Host Runtime](#extension-host-runtime)
 - [Workspace Folders (`rootPath` is deprecated)](#workspace-folders-rootpath-is-deprecated)
+- [Workspace Trust and virtual resources](#workspace-trust-and-virtual-resources)
 
 <!-- TOC-END -->
 
@@ -339,7 +340,7 @@ if (!folders || folders.length === 0) {
   return;
 }
 for (const folder of folders) {
-  // folder.uri.fsPath is the absolute path
+  // Use folder.uri.fsPath only for the file scheme in a host that can access it.
   // folder.name is the display name
   // folder.index is its position in the list
 }
@@ -365,3 +366,30 @@ context.subscriptions.push(
 ```
 
 Relative paths in extension code should resolve against a specific `WorkspaceFolder`, never against `process.cwd()` (which is unrelated to the user's workspace).
+
+## Workspace Trust and virtual resources
+
+Review [Workspace Trust](https://code.visualstudio.com/api/extension-guides/workspace-trust.md) separately from [virtual workspace support](https://code.visualstudio.com/api/extension-guides/virtual-workspaces.md). A local folder can be untrusted and a trusted resource can live on a virtual provider. Inventory commands, startup hooks, tasks, settings, loaded modules and child processes. Declare full support only when every relevant path works safely. Use `false` if the extension cannot operate in that environment.
+
+For example, an extension that reads reports anywhere but launches a configured local analyzer only in trusted file folders can merge this fragment into its manifest. Replace the setting ID with the actual contributed setting and localize user-facing descriptions.
+
+```json
+{
+  "capabilities": {
+    "untrustedWorkspaces": {
+      "supported": "limited",
+      "description": "Running the analyzer requires workspace trust.",
+      "restrictedConfigurations": ["reports.analyzerPath"]
+    },
+    "virtualWorkspaces": {
+      "supported": "limited",
+      "description": "Only existing reports can be read in virtual folders."
+    }
+  }
+}
+```
+
+- Check `vscode.workspace.isTrusted` inside every command and automatic path that would run workspace code. Hiding a menu item alone leaves programmatic invocation possible. In Restricted Mode VS Code filters workspace values of the listed settings. Guard direct reads of configuration files separately. Subscribe to `vscode.workspace.onDidGrantWorkspaceTrust` for pending registrations and dispose that subscription. Prevent duplicate registration.
+- Build a child URI with `vscode.Uri.joinPath(folder.uri, 'report.json')`. Pass the URI to `vscode.workspace.fs.readFile` and handle missing files, unavailable providers and malformed data. Keep scheme and authority for identity even when paths match. A watcher may display `uri.path` but should retain the original URI for operations.
+- Check the target scheme before using a native path. Confirm that the running extension host actually provides Node and the binary, especially for [web extensions](https://code.visualstudio.com/api/extension-guides/web-extensions). Trust alone does not supply these capabilities.
+- Test a fresh untrusted folder by invoking the command directly and through the UI. Expect no process launch. Grant trust and verify one registration and one intended launch for a local fixture. Open a virtual fixture with the same path and verify report reading, disabled local analysis, and no fallback to a different folder.

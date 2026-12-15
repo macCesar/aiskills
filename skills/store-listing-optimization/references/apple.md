@@ -7,7 +7,11 @@ Checked 2026-10-30. Recheck official rules and the selected app state before app
 | Name / subtitle | 30 characters each; changes depend on version state |
 | Promotional text | 170 characters; editable without a new app version; appears above the description |
 | Description | 4,000 characters; plain text; update with a new version |
-| Keywords | 100 bytes in the App Store Connect reference; check UTF-8 length and console validation |
+| Keywords | 100 bytes total, each keyword longer than two characters. Check the final comma-separated UTF-8 value and console validation |
+| What’s New | Up to 4,000 characters for each localization. Unavailable on the first version and required for subsequent versions |
+| App Review notes | Up to 4,000 bytes. Keep testing instructions separate from public release notes |
+
+Rechecked the last three fields on 2026-12-14 against [Platform version information](https://developer.apple.com/help/app-store-connect/reference/app-information/platform-version-information/). For byte limits use `new TextEncoder().encode(value).length` on the final text, including separators. Keep credentials out of drafts, logs and audit evidence. Verify that the required localized support URL leads to working contact information.
 
 Promotional text does not influence App Store search ranking. Use it to explain a current benefit, not as a keyword list. Keywords should describe the app; avoid duplicating its name, irrelevant terms and competitor names. Do not transfer Google's short-description field to Apple as though it were identical.
 

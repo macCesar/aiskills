@@ -8,6 +8,8 @@ Apple accepts 1–10 screenshots per device size, JPEG/JPG/PNG, without transpar
 
 | Target | Accepted portrait width × height | Landscape |
 | --- | --- | --- |
+| iPhone Duo outer display | 1398 × 2034 | Reverse width/height |
+| iPhone Duo inner display | 2007 × 2853 | Reverse width/height |
 | Dynamic Island, medium | 1179 × 2556; 1206 × 2622 | Reverse width/height |
 | Dynamic Island, large | 1260 × 2736; 1290 × 2796; 1320 × 2868 | Reverse width/height |
 | Face ID, large | 1284 × 2778; 1242 × 2688 | Reverse width/height |
@@ -16,6 +18,8 @@ Apple accepts 1–10 screenshots per device size, JPEG/JPG/PNG, without transpar
 These are accepted choices, not a mandate to export every listed size. Capture the correct device UI; use scaling only where Apple permits it and the UI matches. Native simulator pixels, screenshot upload pixels, and video upload pixels are different concepts. For other displays/platforms and upcoming device requirements, consult the full table rather than inventing a universal preset.
 
 Source: [Screenshot specifications](https://developer.apple.com/help/app-store-connect/reference/app-information/screenshot-specifications).
+
+The iPhone Duo section rechecked 2026-12-14 schedules a screenshot requirement from April 2027 for apps using the iOS 27.1 SDK or later. Check the submitted build's SDK, actual submission date and live rules. Keep separate captures for the inner and outer layouts.
 
 More than half of each device's screenshot set must show the actual app in use; assess each localization too. For three screenshots, at least two show real use; for four, at least three. Remaining slides may explain benefits with marketing material, but a series of splash/login/title art is insufficient. Overlays and even UI spanning multiple slides are allowed when actual functionality remains visible. Avoid letting decorative frames or captions obscure the app.
 
@@ -51,7 +55,7 @@ Source: [App preview specifications](https://developer.apple.com/help/app-store-
 For an existing file, inspect it with an available media probe, for example:
 
 ```bash
-ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,width,height,avg_frame_rate,pix_fmt,sample_rate,channels,bit_rate -of json preview.mp4
+ffprobe -v error -show_entries format=duration,size:stream=codec_type,codec_name,profile,level,field_order,width,height,avg_frame_rate,pix_fmt,sample_rate,channels,bit_rate -of json preview.mp4
 ```
 
 Compare dimensions, duration, frame rate, codec/profile, byte size, and audio to the actual slot. Watch the whole file, inspect the chosen poster, and check muted playback. Probe metadata alone cannot establish content compliance or a clean loop. The PNG helper does not encode or validate video. Keep the editable video project and original captures when producing videos; use an available recording/editing workflow rather than pretending an SVG export creates a preview.

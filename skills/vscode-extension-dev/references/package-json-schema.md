@@ -1,6 +1,6 @@
 # package.json Schema Reference
 
-Complete reference for VS Code extension `package.json` configuration.
+Common VS Code extension `package.json` settings. Check the [manifest reference](https://code.visualstudio.com/api/references/extension-manifest) for additional properties and [workspace capabilities](architecture.md#workspace-trust-and-virtual-resources) for Restricted Mode and virtual folders.
 
 <!-- TOC-START -->
 ## Contents
@@ -57,7 +57,7 @@ Specifies the minimum VS Code version your extension supports.
 
 ## activationEvents
 
-Controls **when** your extension loads. Less is better — lazy activation improves startup.
+Controls **when** your extension loads. Less is better — lazy activation improves startup. The following fragment lists alternatives. Copy only the events needed by your extension. Including `*` defeats lazy activation.
 
 ```json
 "activationEvents": [
@@ -75,6 +75,8 @@ Controls **when** your extension loads. Less is better — lazy activation impro
 
 ### Implicit Activation (VS Code 1.74+)
 Commands declared in `contributes.commands` **automatically** generate `onCommand:` activation events. You do NOT need to list them in `activationEvents`.
+
+Check [Activation Events](https://code.visualstudio.com/api/references/activation-events) against the lower bound of `engines.vscode`. From 1.74, the same principle applies to your own languages (`onLanguage`), views (`onView`), custom editors (`onCustomEditor`) and authentication providers (`onAuthenticationRequest`). For your own task types (`onTaskType`) the threshold is 1.76. Retain explicit events for older supported hosts and for activation on contributions owned elsewhere. A language server targeting an existing language can still need `onLanguage`. Open a fresh Extension Development Host and exercise the actual trigger before any manual activation or other command masks a missing event.
 
 ```json
 // This is enough — no activationEvents entry needed for this command
