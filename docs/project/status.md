@@ -1,5 +1,17 @@
 # Session checkpoint — 2026-12-13
 
+## Private maintainer auditor parity · 2026-12-14
+
+AISkills and TiTools now use separate physical copies of the private auditor under each checkout’s .claude/skills directory. Each .agents entry resolves within that checkout. AGENTS.md and CLAUDE.md require same-session synchronization in both directions. In both checkouts the auditor’s scripts/check-parity.py confirmed 26 identical, independently stored files. Each checkout passed 14 Node tests, five catalog tests, one parity regression and skill metadata validation. Git exclusions and npm dry runs confirmed no private auditor files in either distribution. Shared CLI code was unaffected.
+
+## Release skill alias policy · 2026-12-13
+
+Keep both names through every patch and minor release. Retire each product's deprecated aliases when new functionality or skills independently warrant a major release of that product. See [Release skill aliases](context.md#release-skill-aliases). No version, commit, tag or publication change was part of this policy update.
+
+Shared parity verified. Both checkouts document the rule in AGENTS.md, README.md and docs/project/context.md. TiTools bin/titools.js and lib/commands/list.js now match the deprecation wording in AISkills bin/aiskills.js and lib/commands/list.js. Both lib/config.js files recognize the affected published copies. TiTools skills/ti-create-release and skills/module-release and AISkills skills/repo-release describe the deprecated names. Only AISkills skills/repo-release/references/versioning.md and evals/evals.json cover repository bump decisions. TiTools module-release handles native module versions separately.
+
+TiTools and AISkills each passed 11 tests in test/skill-aliases.test.js and focused ESLint on the CLI, list, config and alias tests. Verified help, list and installed skill links in each product. Isolated upgrades using the integrity-checked TiTools 5.6.0 and AISkills 1.33.0 npm skill files preserved edited copies, updated unmodified pairs and removed both names on uninstall. The AISkills scenario catalog parses with 20 unique IDs, including minor retention and independent major retirement.
+
 ## AISkills 1.33.0 published
 
 Codex verified the stable [GitHub release](https://github.com/macCesar/aiskills/releases/tag/v1.33.0), its approved notes and the 1.33.0 plugin manifest on main. The annotated tag points to `8478e45b0fbe6f54d1832ad708f6587197362233`. The deprecated `release` alias still forwards to `repo-release`. No retirement date has been set.
@@ -22,7 +34,7 @@ Codex verified the public stable [GitHub release](https://github.com/macCesar/ai
 
 All 237 local tests and ESLint passed. [Publish to npm](https://github.com/macCesar/aiskills/actions/runs/49169432101) passed 236 tests and skipped one SVG export case. npm marked `@maccesar/aiskills@1.32.0` latest at 2026-12-13T22:00:51Z with the same gitHead. The registry archive initially returned 404 during propagation. By 22:04:52Z it downloaded successfully. SHA-512 matched registry integrity and the local pack dry run. SHA-1 matched CI and the registry (`44e1942ba777ca7e13455e61bf3efdd0742655d5`). All 194 packaged files matched the tag byte for byte.
 
-AISkills 1.32.0 introduced the deprecated `release` alias. It remains available in 1.33.0. TiTools has its own compatibility window.
+AISkills 1.32.0 introduced the deprecated `release` alias. It remains available in 1.33.0. Both projects now follow the release skill alias policy in context.md.
 
 ## Pre-release implementation evidence
 

@@ -126,6 +126,10 @@ If a third advisory skill arrives, copy from one of these and keep the contract 
 
 `docs/project/context.md` § "Sibling project" carries the full contract: the table of what legitimately diverges (TiTools additionally has the `ti-pro` agent, the Knowledge Index / `sync`, and a `tiapp.xml` SessionStart hook — this repo has none of those), plus a measured per-file comparison. Read it before assuming two files should match.
 
+### Private auditor parity
+
+Follow the mandatory private auditor parity rule in AGENTS.md for changes from either project. Keep both physical copies synchronized in the same session, verify them independently and prohibit cross-project symlinks.
+
 ### Required engine parity check
 
 Follow `AGENTS.md` § "Shared engine parity — mandatory completion gate" before

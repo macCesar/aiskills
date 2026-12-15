@@ -106,6 +106,14 @@ Do not force-add ignored instructions or session evidence to prove compliance.
 
 One skill per folder under `skills/`. The folder name **must** equal the `name:` field in the skill's YAML frontmatter (kebab-case, letters/digits/hyphens only).
 
+## Mandatory parity for the private maintainer auditor
+
+Keep independent physical copies of the private skill auditor in AISkills and TiTools. Each local agent entry must resolve inside its own checkout. Never link these projects to each other. Before editing either auditor, inspect both copies and run its `scripts/check-parity.py` with Python 3. Reconcile existing differences without losing independent edits. Port every auditor change in either direction in the same session, including additions, removals, scripts, tests, references and evaluations. Run affected checks and the parity checker from both roots before declaring completion. A missing sibling or any remaining difference means incomplete parity. Preserve Git and npm exclusions. Keep project-specific reports outside the shared auditor.
+
+## Skill acceptance before handoff
+
+For every new or updated skill, apply the local maintainer auditor when available. Record the scope, evidence, remaining gaps and verdict privately. A read-only review stays read-only. For reference skills map the declared source revision to the skill and check the reverse direction, including unchanged material, exceptions and examples. For workflows test the promised result, a failure and recovery, permissions and side effects. Apply both checks to mixed skills. Use an independent consumer scenario, check links and packaging, and review removed content. Passing metadata or script tests alone cannot establish completeness. Report partial coverage whenever evidence is missing. Keep private skills and audit records outside public catalogs and packages.
+
 ## Skill format
 
 Every `SKILL.md` starts with YAML frontmatter:
@@ -206,6 +214,8 @@ node --test test/list.test.js   # single file
 Add tests whenever a new command or skill-scripted behavior ships. Skills with executable scripts should have tests covering: frontmatter validity, CLI help output, argument validation, shell syntax of any bash scripts.
 
 ## Release checklist (mandatory)
+
+Keep deprecated skill aliases through all patch and minor releases, with no expiration date. Remove them in the next major release that new functionality or new skills independently justify. Never choose a major version to retire an alias. See [Release skill aliases](docs/project/context.md#release-skill-aliases) for the migration procedure.
 
 Before preparing or publishing a release, satisfy [the shared engine parity gate](#shared-engine-parity--mandatory-completion-gate) for every affected core change; an incomplete sibling port blocks the affected release.
 
