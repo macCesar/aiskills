@@ -1,4 +1,10 @@
-# Session checkpoint — 2026-12-13
+# Session checkpoint — 2026-12-14
+
+## AISkills 1.34.0 published
+
+The stable [GitHub release](https://github.com/macCesar/aiskills/releases/tag/v1.34.0) matches the approved notes. The annotated tag points to `5a76a2a541bab02aa0975f865431b6db2f121003`. The plugin manifest on main and npm latest both report 1.34.0. The deprecated release alias remains available.
+
+All 246 local tests and ESLint passed. The shared alias implementation and regression tests matched TiTools, where all 11 alias tests and focused lint passed. [Publish to npm](https://github.com/macCesar/aiskills/actions/runs/49445636973) passed 245 tests and skipped the SVG export case that passed locally. After registry propagation, the verifier confirmed the tagged gitHead, 195 file paths and sizes, SHA-512 and SHA-1 (`62fea62ea1045306aed8a42452bdca30019b207a`) against the prepublication package report.
 
 ## Private maintainer auditor parity · 2026-12-14
 
