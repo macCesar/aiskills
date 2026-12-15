@@ -9,7 +9,7 @@ The user only needs to invoke `/handoff`, `$handoff`, or ask for `HANDOFF.md`. D
 
 A long session accumulates two kinds of knowledge. The repo holds one: the diff, the commits, the files. The conversation holds the other: why this approach and not that one, what already failed and with what error, what the user asked for along the way. `/clear` throws the conversation away, and `/compact` keeps a lossy summary of it. `HANDOFF.md` carries the second kind across the reset, so the next session starts from the work instead of rediscovering it.
 
-The file is disposable. It describes one moment, is read once by the next session, and is deleted. That is what separates it from `session-log`'s `status.md`, which is the project's permanent record and gets committed. A `HANDOFF.md` that lingers turns into a stale second copy of the state, so the file itself tells its reader to delete it.
+The file is disposable. It describes one moment, is read once by the next session, and is deleted. That is what separates it from `session-log`'s `status.md`, which is the project's permanent record and follows its tracking policy. A `HANDOFF.md` that lingers turns into a stale second copy of the state, so the file itself tells its reader to delete it.
 
 ## Before writing
 
@@ -18,10 +18,13 @@ Base the state on the repo, not on recall:
 ```bash
 git status --short --branch
 git diff --stat
-git diff                      # read the hunks for the files in flight
+git diff                      # unstaged hunks
+git diff --cached             # changes already staged for the next commit
 git log --oneline -10
 git rev-parse --short HEAD    # recorded in the file so the reader can detect drift
 ```
+
+Inspect relevant untracked files separately. Keep secrets and private data out of the handoff, including user quotes, command output and verbatim errors. Replace only sensitive values with labelled redactions. If there is no first commit, record the unborn branch and omit HEAD-based commands.
 
 If this is not a git repo, say so in the file and describe the state from what you can inspect directly.
 
@@ -30,6 +33,8 @@ Then look at what the repo already documents. If `docs/project/` exists (the `se
 **Check whether the conversation was compacted.** If the early part of the session survives only as a summary, write that at the top of the file. Use what the summary states and leave out what it doesn't: a plausible failed attempt nobody made sends the next session chasing it, and a gap marked as a gap costs nothing.
 
 ## The file
+
+Check `git ls-files -- HANDOFF.md` and any sync rules before writing. If that name is tracked, a symlink, or would expose private notes, preserve the existing file and resolve a safe destination with the user. Apply the deletion instruction only to a disposable handoff created for this purpose.
 
 Write `HANDOFF.md` at the repo root, in the language of the conversation. Overwrite any earlier one; there is only ever the current handoff. Omit a section that would be empty rather than writing "none".
 

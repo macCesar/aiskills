@@ -88,7 +88,7 @@ For each phase state:
 - Required tests.
 - Acceptance criteria.
 
-Close the diagnosis by stating that no code was modified and that you await the user's decision on the matrix.
+Close the diagnosis by stating that no code was modified during review. Await the user’s decision on the matrix unless the user explicitly waived the checkpoint. In that case record the waiver, identify any unresolved product decisions and continue with the authorized work.
 
 ## Stage 2 deliverable: implementation report
 

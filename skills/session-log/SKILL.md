@@ -102,7 +102,7 @@ Create the files with real content from the project. List only files that exist,
 
 ### Check that the location is actually tracked
 
-Before writing anything, confirm the target path isn't ignored:
+First check the repository's tracking policy. When project notes are intentionally private or ignored, keep them there, omit the commit offer for those files and never bypass that boundary by changing ignore rules, relocating notes or force-adding them. The following remedies apply only to accidentally ignored notes intended for tracking. Check each target before writing:
 
 ```bash
 git check-ignore -v docs/project/status.md
@@ -222,7 +222,7 @@ Read the output, not the exit status. These lines report "No such file" for what
 ```bash
 git log -1 --format='%cd' --date=short -- docs/project/status.md   # when it was last committed
 BASE=$(git log -1 --format=%H -- docs/project/status.md)
-git log --oneline "$BASE"..HEAD                                    # what landed since
+if [ -n "$BASE" ]; then git log --oneline "$BASE"..HEAD; fi         # what landed since
 git branch --show-current                                          # versus the branch it names
 git status --short                                                 # what's uncommitted now
 ```
@@ -246,7 +246,8 @@ The evidence comes first. Base what you write on this, not on recall of the conv
 ```bash
 git status --short          # what's still uncommitted
 git log --oneline <base>..  # what landed
-git diff --stat             # the shape of it
+git diff --stat             # unstaged work
+git diff --cached --stat    # staged work
 ```
 
 Write: **what changed** as outcomes, not a file list; **what's half-done**, naming which half works; **the next step**; and **what was verified versus assumed** — if tests ran, the numbers; if they never ran, say so, because an unqualified "done" that turns out to be untested costs the next session an afternoon.
@@ -287,11 +288,14 @@ Same for publishing: don't commit their work, don't tag, don't push. Releasing a
 
 **The four files are the exception, and skipping it is how this ends badly.** A session that writes `status.md` and walks away leaves the record uncommitted on one machine — invisible to the clone, to the next person, and to the next assistant. That is the scattered-notes failure this convention exists to prevent, reintroduced at the very last step. So finish by offering it in one line, naming which of the four you touched: *`status.md` and `context.md` are written but uncommitted — commit them?* Name them because a session that moved three of the four should not read as if only the status did. Don't run it unannounced, and don't leave without asking either.
 
-Once it's confirmed, stage the paths explicitly:
+Once confirmed, check the exact diff of each approved file, including staged and unstaged edits. If an approved file contains unrelated work, separate the changes with the owner before proceeding. Preserve unrelated staged paths. For example, when only status and context are approved, run the following from the repository root, substituting the actual approved paths. Skip these steps during a merge or other operation that requires a whole-index commit.
 
 ```bash
-git add docs/project/    # never -A: that sweeps in whatever they left half-done
-git commit -m "docs(project): session close YYYY-MM-DD"
+git add -- docs/project/status.md docs/project/context.md
+git diff --cached -- docs/project/status.md docs/project/context.md
+git commit --only -m "docs(project): session close YYYY-MM-DD" -- docs/project/status.md docs/project/context.md
+git show --stat -1
+git status --short
 ```
 
 If the tree was already dirty when you arrived, say so in the summary. A clean `git status` afterwards must not read as "everything is in".

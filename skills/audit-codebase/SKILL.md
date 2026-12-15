@@ -39,7 +39,7 @@ If a critical finding needs immediate attention, report it first, but continue t
 3. **Evidence** — Run available tests, lint, static analysis, and dependency audits. Verify authorization with at least two users/tenants when it applies. Confirm every claim before reporting it.
 4. **Findings** — Document each problem with concrete evidence (file, line, configuration, reproducible behavior) and a status: **Confirmed**, **Conditional risk**, or **Unverified**.
 5. **Decision matrix** — Every confirmed finding, medium and low included, gets an explicit proposed disposition. None is silently discarded.
-6. **Correction plan** — Organized by implementation phase, with compatibility, tests, and rollback. Stop here and wait for the user's approval.
+6. **Correction plan** — Organized by implementation phase, with compatibility, tests, and rollback. Wait for approval unless the user explicitly waived the checkpoint as described above.
 
 ### Stage 1 critical rules
 
@@ -50,7 +50,7 @@ If a critical finding needs immediate attention, report it first, but continue t
 
 ## Stage 2 — Authorized implementation
 
-Start only when the user approves the decision matrix.
+Start after approval of the matrix or an explicit waiver of the checkpoint. A waiver still requires surfacing any conflict with a documented use case before making that change.
 
 1. Implement the **full** approved matrix, not just the critical and high findings.
 2. If a change contradicts an existing use case discovered in stage 1, stop and present it before applying the restriction.
