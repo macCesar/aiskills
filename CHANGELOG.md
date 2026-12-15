@@ -4,6 +4,34 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.34.0] - 2026-12-14
+
+### Added
+
+- `npm-supply-chain` recognizes staged npm publishing workflows and explains when a release still needs maintainer approval.
+- `vscode-extension-dev` covers Workspace Trust, virtual workspaces, URI handling and implicit activation events.
+- `store-screenshots` adds guidance for foldable devices and expands Apple and Google Play screenshot requirements.
+- `store-listing-optimization` documents additional limits for localized release notes, keywords and review notes.
+- `app-compliance` expands its COPPA guidance on parental consent, third-party disclosures, security programs and data retention.
+
+### Changed
+
+- The deprecated `release` alias remains available through all patch and minor releases. It will retire when new functionality or skills independently warrant a major release.
+- `npm-supply-chain` distinguishes publishing credentials from private dependency access and explains when automatic provenance is available.
+- `seo-launch` clarifies Search Console verification options, canonical URLs and how Google displays titles and descriptions.
+- `handoff` and `session-log` account for staged changes, untracked files and private project notes.
+- `audit-codebase` clarifies when an approved correction plan or an explicit waiver allows implementation to begin.
+
+### Fixed
+
+- `technical-demo-videos` restricts cleanup to temporary directories created by the recorder and rejects recursive project copies.
+- `session-log` prevents documentation commits from including unrelated staged files.
+- `stitch-showcase` handles single-screen ZIP exports, preserves existing design sections during updates and restores compatibility with older supported Python versions.
+- `humaniza` distinguishes input errors from detected writing patterns.
+- `laravel-security-sweep` disables Composer scripts during dependency audits and reports skipped checks separately.
+- `seo-launch` rejects malformed canonical and Open Graph URLs.
+- Skill migrations recognize unmodified copies of `repo-release` from version 1.33.0 while preserving customized installations.
+
 ## [1.33.0] - 2026-12-13
 
 ### Added
