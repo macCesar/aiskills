@@ -39,7 +39,7 @@ showcase/                         ← single output dir (view mode toggle inside
 ├── viewer.html                   ← individual screen viewer
 ├── catalog.html                  ← component catalog with comparison view
 ├── component_catalog.json        ← atomic + composite + cluster data
-├── shared_components.json        ← structural component variants
+├── shared_components.json        ← structural variants when present
 ├── DESIGN.md                     ← copy from source
 └── assets/
     ├── splash_screen.html
@@ -49,11 +49,11 @@ showcase/                         ← single output dir (view mode toggle inside
     └── ...
 ```
 
-Source folder with original zips is **never touched**.
+The builder preserves the ZIPs. A ZIP passed directly extracts beside the archive. Use a separate destination if a folder with the same stem already contains work you need to keep. `--init` writes DESIGN.md (backing up an existing file to DESIGN.md.bak) and creates showcase.json if absent. `--update` edits the source DESIGN.md.
 
 ## Source discovery
 
-The script accepts **any folder in the project** — it doesn't need to be the exact folder with screens. Discovery order:
+Pass a folder containing screens, its parent, or a directory from which showcase.json resolves the source. Discovery order:
 
 1. If the given path has screens (zips or `code.html` folders) → use it directly
 2. If `showcase.json` exists in the given path or its parent → follow its `source` field

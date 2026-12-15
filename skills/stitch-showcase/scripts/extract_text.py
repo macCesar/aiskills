@@ -12,6 +12,8 @@ Usage:
     # Standalone:
     python extract_text.py /path/to/assets/  → prints summaries to stdout
 """
+from __future__ import annotations
+
 import re
 import sys
 from pathlib import Path

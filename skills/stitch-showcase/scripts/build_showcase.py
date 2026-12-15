@@ -3,21 +3,19 @@ build_showcase.py — Main orchestrator for stitch-showcase.
 
 Generates a navigable showcase from Google Stitch exports.
 
-Default mode (--context): extracts data and writes showcase_context.json
-for AI-driven HTML generation.
-
-Legacy mode (--legacy): generates index.html + viewer.html from fixed
-HTML templates (deprecated).
+By default generate index.html, viewer.html and catalog.html from templates.
+Use --context to inspect showcase_context.json without generating HTML.
 
 Usage:
-    python build_showcase.py /path/to/folder-with-zips                  # → context JSON
-    python build_showcase.py /path/to/folder-with-zips --context        # same (explicit)
-    python build_showcase.py /path/to/folder-with-zips --legacy         # old template mode
+    python build_showcase.py /path/to/folder-with-zips
+    python build_showcase.py /path/to/folder-with-zips --context
     python build_showcase.py /path/to/folder-with-zips --type mobile
     python build_showcase.py /path/to/folder-with-zips --name "My App"
     python build_showcase.py /path/to/folder-with-zips --watch
     python build_showcase.py /path/to/folder-with-zips --init
 """
+from __future__ import annotations
+
 import sys
 import re
 import json
@@ -47,13 +45,13 @@ def _extract_source_zip(zip_path: Path) -> Path:
     """
     Extract a Stitch mega-zip and return the path to use as source.
 
-    Handles two layouts:
+    Handles three layouts:
       A) zip contains individual screen folders at the root
          → extract next to the zip, use extraction root
       B) zip contains a single parent folder (stitch/) with screen subfolders inside
          → return that single parent folder
       C) zip contains a flat code.html + screen.png (single screen)
-         → return the extraction folder as-is
+         → use a screen subfolder named after the archive
     """
     import zipfile
 
@@ -61,11 +59,13 @@ def _extract_source_zip(zip_path: Path) -> Path:
     dest.mkdir(exist_ok=True)
 
     with zipfile.ZipFile(zip_path, "r") as zf:
-        zf.extractall(dest)
+        # Keep the same source/screen/code.html layout for a single export.
+        flat = "code.html" in zf.namelist()
+        zf.extractall(dest / zip_path.stem if flat else dest)
 
     # If extraction produced a single subdirectory, descend into it
     children = [c for c in dest.iterdir() if not c.name.startswith(".")]
-    if len(children) == 1 and children[0].is_dir():
+    if len(children) == 1 and children[0].is_dir() and not (children[0] / "code.html").is_file():
         inner = children[0]
         # Check if DESIGN.md is nested one level deeper (e.g. stitch/snap_kinetic/DESIGN.md)
         nested_design = [d for d in inner.rglob("DESIGN.md") if d.parent != inner]
@@ -224,7 +224,7 @@ def build_context(source_dir: str, project_type: str = None, project_name: str =
 
     print(f"\n🎉 Context ready: {output_dir}/showcase_context.json")
     print(f"   Assets in: {output_dir}/assets/")
-    print(f"   AI should now read reference MDs and generate index.html + viewer.html\n")
+    print(f"   Run without --context to generate the showcase HTML\n")
     return output_dir
 
 
@@ -1508,6 +1508,7 @@ def _update(source_dir: str, project_type: str, project_name: str) -> None:
     metadata = _pd.parse(str(design_md))
     classified = {slug for sec in metadata["sections"] for slug in sec["slugs"]}
 
+    classified.update(screen["slug"] for screen in metadata["screens"])
     new_slugs = [s for s in all_slugs if s not in classified]
 
     if not new_slugs:
@@ -1521,12 +1522,13 @@ def _update(source_dir: str, project_type: str, project_name: str) -> None:
 
     content = design_md.read_text(encoding="utf-8")
     staging = "\n### Por Clasificar\n" + "\n".join(f"- {s}" for s in new_slugs) + "\n"
-    if "\n## Colors" in content:
-        content = content.replace("\n## Colors", staging + "\n## Colors", 1)
-    elif "\n## Typography" in content:
-        content = content.replace("\n## Typography", staging + "\n## Typography", 1)
+    heading = re.search(r"^##[ \t]+(?:Pantallas?|Screens?)[ \t]*$", content, re.I | re.M)
+    if heading:
+        next_section = re.compile(r"^##[ \t]+", re.M).search(content, heading.end())
+        end = next_section.start() if next_section else len(content)
+        content = content[:end] + staging + "\n" + content[end:]
     else:
-        content += staging
+        content += "\n## Screens\n" + staging
     design_md.write_text(content, encoding="utf-8")
 
     print(f"\n✏️  New slugs added to DESIGN.md under '### Por Clasificar'.")

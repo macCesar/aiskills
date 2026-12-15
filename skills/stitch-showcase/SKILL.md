@@ -1,7 +1,7 @@
 ---
 name: stitch-showcase
 description: 'Turns Google Stitch design exports (zips holding `code.html` + `screen.png`) into a navigable showcase — gallery, viewer, component catalog — in about three seconds, and enriches it on demand. Use this for anything involving those exports: "organiza mis diseños de Stitch", "arma el muestrario", "organize my Stitch designs", "build the showcase", "tengo los zips de Stitch", "mis exports de Stitch", or a bare path to a folder of design zips. Also for maintaining one that already exists: "optimiza el showcase", "mejora las descripciones", "agrega estas pantallas nuevas", "el cliente pidió otra pantalla", "estandariza los navbars", "make all the footers the same". Not for: Figma or Sketch exports, loose screenshots, redesigning the screens themselves, or building the real app from them.'
-compatibility: Requires Python 3 (standard library only) to extract the zips and build the showcase.
+compatibility: Requires Python 3.8+ (standard library only) to extract the zips and build the showcase.
 ---
 
 # stitch-showcase
@@ -84,7 +84,7 @@ Steps:
    python <SKILL_DIR>/scripts/build_showcase.py /path/to/source --extract-text
    ```
    This generates `screen_summaries.txt` — a compact text file with visible text from all screen HTMLs.
-3. Read the existing `DESIGN.md` (in the source folder) + `screen_summaries.txt`
+3. Read `DESIGN.md` in the source folder and `showcase/screen_summaries.txt`. If `DESIGN.md` is missing, run the builder with `--init` once and review the generated sections and defaults before editing.
 4. **Keep existing sections as-is** — do NOT re-group screens. Only improve content within each section:
    - **Write real descriptions**: From the extracted text, write a 1-sentence Spanish description for each screen explaining what it does for the user (NOT just a UI label). Example: "Panel principal del miembro con estado de membresía, próximas clases y accesos rápidos."
    - **Titles are handled by the script** — `scripts/slug_demangle.py` already converts mangled slugs like `configuraci_n_oscuro` → `"Configuración Oscuro"` and `membres_as` → `"Membresías"`. Use the `Title | Description` override only when the demangler can't infer the right title (rare word) or you want a title different from what the slug would yield.
@@ -113,9 +113,9 @@ For slugs that the demangler already handles correctly, the plain `- slug: descr
 
 Steps:
 
-1. Copy the new zip(s) into the same source folder as the existing screens
+1. If the source folder lacks `DESIGN.md`, run the builder with `--init` before adding screens. Copy the new zip(s) into the same source folder as the existing screens.
 2. Run `build_showcase.py /path/to/source --update`
-   - Extracts new zips (existing screens skipped via mtime)
+   - Lists ZIP and screen folder names. Extraction happens during the next text or HTML build.
    - Detects slugs not yet in any DESIGN.md section
    - Appends them under `### Por Clasificar` in DESIGN.md
 3. Run `build_showcase.py /path/to/source --extract-text` to generate `screen_summaries.txt` with text from ALL screens (existing + new)

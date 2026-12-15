@@ -97,7 +97,7 @@ def _apply_structural(
         slug = html_path.stem
         if slug == canonical_slug:
             continue
-        if target_slugs and slug not in target_slugs:
+        if target_slugs is not None and slug not in target_slugs:
             continue
 
         try:
@@ -184,7 +184,7 @@ def _apply_atomic(
         slug = html_path.stem
         if slug == canonical_slug:
             continue
-        if target_slugs and slug not in target_slugs:
+        if target_slugs is not None and slug not in target_slugs:
             continue
         if slug not in variant_snippets:
             continue
@@ -217,7 +217,7 @@ if __name__ == "__main__":
     parser.add_argument("assets_dir", help="Directory containing screen .html files")
     parser.add_argument("component_type", help="Component type (navbar, footer, button, etc.)")
     parser.add_argument("canonical_slug", help="Screen slug to use as canonical source")
-    parser.add_argument("--targets", nargs="*", help="Specific screen slugs to update (default: all)")
+    parser.add_argument("--targets", nargs="+", help="Specific screen slugs to update (default: all)")
     args = parser.parse_args()
 
     assets = Path(args.assets_dir).resolve()

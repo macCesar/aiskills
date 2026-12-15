@@ -182,7 +182,15 @@ def format_hit(hit: Hit) -> str:
 
 
 def main() -> int:
-    categories = load_lexicon(LEXICON_PATH)
+    if len(sys.argv) > 2:
+        print("Usage: check_ai_patterns.py [text_file]", file=sys.stderr)
+        return 2
+    try:
+        text = read_input()
+        categories = load_lexicon(LEXICON_PATH)
+    except (OSError, UnicodeError) as error:
+        print(f"Input error: {error}", file=sys.stderr)
+        return 2
     if not categories:
         print(
             f"WARNING: lexicon not found or empty at {LEXICON_PATH}",
@@ -190,7 +198,6 @@ def main() -> int:
         )
         return 2
 
-    text = read_input()
     hits = list(scan_text(text, categories))
 
     if not hits:

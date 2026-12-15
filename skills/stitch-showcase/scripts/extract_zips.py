@@ -9,6 +9,8 @@ Usage:
     python extract_zips.py /path/to/source /path/to/output/assets
     → extracts all .zip files in /path/to/source to /path/to/output/assets/
 """
+from __future__ import annotations
+
 import sys
 import shutil
 import zipfile

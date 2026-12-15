@@ -6,7 +6,7 @@ Google Stitch generates slight variations of shared components (navbar, footer, 
 
 ## Solution
 
-The `--components` flag detects these shared components, groups variants by similarity, and recommends a canonical version for the user to replicate across all screens.
+The default build detects these shared components, groups variants by similarity, and recommends a canonical version for the user to replicate across all screens.
 
 ## Detection Strategy
 
@@ -33,7 +33,7 @@ Priority for choosing the canonical (best) version:
 
 ## Output
 
-`shared_components.json` in the showcase directory, containing per component type:
+When shared structural components exist, the builder writes `shared_components.json` in the showcase directory, containing per component type:
 - `found_in`: number of screens containing this component
 - `total_screens`: total screens analyzed
 - `canonical`: the recommended version with slug and HTML snippet
@@ -60,6 +60,6 @@ python <SKILL_DIR>/scripts/apply_canonical.py /path/to/showcase/assets/ button h
 python <SKILL_DIR>/scripts/apply_canonical.py /path/to/showcase/assets/ navbar home_screen --targets login settings profile
 ```
 
-4. Rebuild the showcase: `build_showcase.py /path/to/source`
+4. Read the replacement report and inspect each changed HTML file. The first structural block or matching canonical cluster supplies the entire HTML, including text, links and IDs. Check that changing those values is intended. A fresh export or clean rebuild can replace edits to generated assets. Rebuild the showcase: `build_showcase.py /path/to/source`
 5. Verify the catalog shows fewer variants / more items in "Already Unified"
 6. Repeat until all components are standardized

@@ -12,6 +12,8 @@ dictionary of common Spanish words with their accent positions.
 For slugs the dictionary doesn't cover, the user can still override the
 title explicitly via `Title | Description` in DESIGN.md.
 """
+from __future__ import annotations
+
 import re
 
 

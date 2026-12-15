@@ -49,7 +49,7 @@ printf '%s\n' "$texto" | python3 <SKILL_DIR>/scripts/check_ai_patterns.py
 
 Sustituye `<SKILL_DIR>` por la carpeta que contiene este archivo. La ruta depende de la instalación.
 
-El script lee `references/lexicon-es-mx.md` y da línea, columna, categoría y sugerencia si existe. Código 0 indica que no hubo coincidencias, 1 que debes revisarlas y 2 que falta el léxico o está vacío. Si la ejecución falla, informa la limitación.
+El script lee `references/lexicon-es-mx.md` y da línea, columna, categoría y sugerencia si existe. Código 0 indica que no hubo coincidencias, 1 que debes revisarlas y 2 que falta el léxico, está vacío o hubo un error al leer la entrada o los argumentos. Si la ejecución falla, informa la limitación.
 
 Corrige los tics reales y repite el escaneo después de cambiar la prosa. Descarta falsos positivos en citas, marcas, código, ejemplos de la expresión y usos naturales. Regístralos solo si te piden un diagnóstico. No persigas un resultado de cero coincidencias.
 

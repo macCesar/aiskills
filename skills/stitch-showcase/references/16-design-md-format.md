@@ -87,7 +87,7 @@ Stitch-exported HTML rarely has `<title>` or meta descriptions — steps 4 and 6
 
 ## showcase.json
 
-Optional config file in the project root. Tells the script where to find screens, the project type, and name — so you can point the script at any folder in the project.
+Optional config file in the project root. Tells the script where to find screens, the project type, and name — so you can point the script at the config directory or its immediate child.
 
 ```json
 {

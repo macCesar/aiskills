@@ -5,6 +5,8 @@ Usage:
     python parse_design_md.py /path/to/DESIGN.md
     → prints JSON with project_name, type, lang, colors, color_tokens, default_theme, font_family, screens, sections
 """
+from __future__ import annotations
+
 import re
 import sys
 import json
@@ -453,10 +455,10 @@ def _parse_screen_list(text: str) -> list:
     screens = []
     for line in section.group(1).splitlines():
         # "1. slug_name - Description" or "- slug_name — Description" or "- slug: Title | Description"
-        m = re.match(r"^\s*(?:\d+\.|[-*])\s+([a-zA-Z0-9_\-]+)\s*[-—:]\s*(.+)$", line)
+        m = re.match(r"^\s*(?:\d+\.|[-*])\s+([a-zA-Z0-9_\-]+)(?:\s*[-—:]\s*(.+))?$", line)
         if m:
             slug = _to_slug(m.group(1))
-            raw = m.group(2).strip()
+            raw = (m.group(2) or "").strip()
             if " | " in raw:
                 title_part, desc_part = raw.split(" | ", 1)
                 title = title_part.strip()
