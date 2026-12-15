@@ -20,7 +20,7 @@ The sweep supports Laravel 8 through 13. What changes across that range for secu
 | `laravel/core.php` or `paths.php` in the root | Laravel 3 |
 | `bootstrap/start.php` and `app/start/` | Laravel 4 |
 
-The script prints this as `Estructura`. The version comes from `laravel/framework` in `composer.lock`, falling back to the constraint in `composer.json`.
+The script prints this as `Estructura`. The version comes from `laravel/framework` in `composer.lock`, falling back to the constraint in `composer.json`. A constraint describes allowed versions. Only report an exact locked version when the lock contains it. The bundled [Composer audit](https://getcomposer.org/doc/03-cli.md#audit) reads the lock with plugins and scripts disabled. Report skipped and failed runs separately from successful runs with zero advisories.
 
 ## Laravel 8–10: `app/Http/Kernel.php`
 

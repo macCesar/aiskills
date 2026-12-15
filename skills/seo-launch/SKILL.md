@@ -47,7 +47,7 @@ Do not create or edit files in this stage, including images.
    | Finding | Severity | Consequence |
    | --- | --- | --- |
    | No `og:image` | High | Every shared link renders as a grey rectangle |
-   | `<title>` is 74 characters | Medium | Google truncates it at ~60 and the tail is lost |
+   | `<title>` is 74 characters | Medium | Review where the important words fall on narrow displays |
 
    Severity is what breaks, not how hard it is to fix. Anything that makes the site invisible (no `sitemap.xml`, `noindex` in production, two domains serving 200) or unshareable (no `og:image`, relative image URLs) is High. Nice-to-haves (`twitter:site`, `theme-color`) are Low, and say so rather than padding the list.
 
@@ -64,7 +64,7 @@ Start only once the user approves. Work in this order, because each step depends
 3. **Server files.** `robots.txt` with the `Sitemap:` line, `sitemap.xml` with the real pages, `.htaccess` with the canonical domain, caching and security headers.
 4. **Structured data.** The JSON-LD block, with confirmed data only.
 5. **Verify against the live site**, not against the repo. Re-run the script and expect the findings you fixed to be gone. If the site deploys by SFTP-on-save, the files may already be up; if it deploys by git, they are not until it ships — check, do not infer.
-6. **Search engines.** The Search Console steps in `references/search-engines.md` need a browser and the domain's DNS. Hand the user the exact sequence; you cannot do this part for them.
+6. **Search engines.** Follow `references/search-engines.md` for the intended property scope. Check existing verification first. Domain verification normally requires DNS. URL-prefix verification offers alternatives. Hand off any owner-only steps.
 
 ## Where to look
 
@@ -85,8 +85,8 @@ These are the ones that break on their own, each with the reason it matters:
 - **`og:image` and `canonical` carry absolute URLs.** Facebook, WhatsApp and X discard an image with a relative path — the tag is present, valid, and produces no thumbnail at all.
 - **The `og:image` is a JPEG, not WebP.** Several preview clients still cannot decode WebP and fall back to no image; the 30 KB you save are not worth an invisible link.
 - **The `apple-touch-icon` is a flat PNG with a white background and no alpha.** iOS does not honour the alpha channel here, it fills transparency with black, and a dark logo disappears into it.
-- **The `<title>` stays under ~60 characters.** Past that Google truncates it in the results, and what gets cut is the tail — which is where the brand usually sits.
+- **Aim for a concise title.** About 60 characters is an editorial guideline. Device width affects truncation.
 - **`og:image:width` and `og:image:height` must match the file.** They exist so the client can lay out the card before downloading; wrong values render a cropped or stretched card and nothing reports an error.
-- **The canonical redirects go in the server config, not only in the tag.** `rel=canonical` is a hint Google may ignore; the 301 is the one that settles it.
+- **The canonical redirects go in the server config, not only in the tag.** Align permanent redirects and `rel=canonical` for retired duplicates. [Google treats both as strong signals](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) and may select a different canonical. Keep alternate URLs available if the application requires them.
 - **JSON-LD carries confirmed data only.** Google cross-checks it against other sources — an invented address or opening hours costs you trust in the whole block, and there is no warning when that happens.
 - **Changing the `og:image` requires busting Facebook's cache.** It caches the card for days; without the debugger refresh, the "fixed" preview keeps showing the old image and it looks like the fix failed.

@@ -181,7 +181,7 @@ def correr_composer_audit(raiz):
         # --no-plugins: la auditoría no los necesita, evita que un composer.lock
         # anterior a allow-plugins aborte el comando y no ejecuta código del proyecto.
         proceso = subprocess.run(
-            [composer, 'audit', '--locked', '--no-plugins', '--format=json', '--no-interaction'],
+            [composer, 'audit', '--locked', '--no-plugins', '--no-scripts', '--format=json', '--no-interaction'],
             cwd=raiz, capture_output=True, text=True, timeout=180,
         )
     except subprocess.TimeoutExpired:

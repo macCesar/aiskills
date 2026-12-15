@@ -1,6 +1,6 @@
 # Registering the site and getting it indexed
 
-The tags and files make the site indexable. This is the part that tells the engines it exists. It needs a browser, a Google account and access to the domain's DNS — **the user has to do it**; hand them the sequence rather than pretending you can.
+The tags and files make the site indexable. This is the part that tells the engines it exists. Check for an existing verified property and authorized access. For a new property choose the scope and verification method below. Provide the owner with any steps requiring access you lack.
 
 ---
 
@@ -15,11 +15,11 @@ Google offers two, and they are not equivalent:
 | Type | What it covers | How it is verified |
 | --- | --- | --- |
 | **Domain** | `example.com`, `www.`, http, https, and every subdomain | DNS only |
-| URL prefix | exactly the address you type, and nothing else | HTML file, `<meta>` tag, DNS, Analytics… |
+| URL prefix | all URLs starting with the specified protocol, host and path prefix | HTML file, `<meta>` tag, DNS, Analytics… |
 
-**Prefer Domain.** With URL prefix you would have to register each variant separately, which contradicts the whole point of having redirected them to one. Use URL prefix only when there is no access to the DNS zone.
+**Prefer Domain.** With URL prefix you would have to register each variant separately, which contradicts the whole point of having redirected them to one. Choose a URL prefix for a specific path or protocol, or when DNS access is unavailable. For example, `https://example.com/es/` includes `https://example.com/es/contacto` and excludes `https://example.com/en/`. See [Google Search Console property scope](https://support.google.com/webmasters/answer/34592).
 
-Verification is a `TXT` record Google gives you, pasted into the domain's DNS zone at the registrar. Search Console calls this "Domain name provider". Propagation is usually minutes.
+One DNS verification method uses a `TXT` record Google gives you, pasted into the domain's DNS zone at the registrar. Search Console calls this "Domain name provider". Propagation is usually minutes.
 
 > **Never delete that TXT record.** If it disappears from the DNS, the verification is lost and the reports go with it. From *Settings → Ownership verification* you can add a second method as a backup.
 
@@ -39,7 +39,7 @@ This does not replace the `Sitemap:` line in `robots.txt` — they complement ea
 
 Top bar → **URL Inspection** → paste the home page URL.
 
-It will say **"URL is not on Google"**, which is expected for a domain that just went live. Press **Request indexing**. That puts the page in the crawl queue instead of waiting for Google to arrive on its own. Do it for the home page and the two or three pages that matter most; the quota is limited and the sitemap covers the rest.
+If inspection says **"URL is not on Google"**, check crawl access, canonical and indexability before requesting indexing. [Google does not guarantee inclusion](https://developers.google.com/search/docs/crawling-indexing/ask-google-to-recrawl). Press **Request indexing** for an eligible URL. That puts the page in the crawl queue instead of waiting for Google to arrive on its own. Do it for the home page and the two or three pages that matter most; the quota is limited and the sitemap covers the rest.
 
 ### What to expect
 

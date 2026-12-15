@@ -207,3 +207,18 @@ describe('the assets templates', () => {
     }
   });
 });
+
+test('canonical and card URLs require an HTTP(S) host', () => {
+  const result = run(['-B', '-c', `
+import sys, runpy
+m = runpy.run_path(sys.argv[1])
+for url in ['http-not-a-url', 'https:///path', '/path', 'https://[', 'https://example.test/path']:
+    h, r = m['LectorHead'](), m['Reporte']()
+    h.feed(f'<head><link rel="canonical" href="{url}"><meta property="og:image" content="{url}"></head>')
+    m['revisar_head'](h, r)
+    for label in ['canonical', 'og:image']:
+        rows = [s for _, s, key, _ in r.filas if key == label]
+        assert rows and (m['OK'] in rows) == (url == 'https://example.test/path'), (url, label, rows)
+`, SCRIPT]);
+  assert.equal(result.status, 0, result.stderr);
+});

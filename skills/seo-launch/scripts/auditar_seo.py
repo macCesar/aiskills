@@ -215,6 +215,16 @@ class Reporte:
 # ------------------------------------------------------------------- checks
 
 
+def url_http_absoluta(url: str) -> bool:
+    try:
+        parsed = urllib.parse.urlsplit(url)
+        return (parsed.scheme in {"http", "https"} and bool(parsed.hostname)
+                and not any(c.isspace() for c in url)
+                and (parsed.port is None or parsed.port > 0))
+    except ValueError:
+        return False
+
+
 def revisar_head(h: LectorHead, r: Reporte) -> None:
     r.abrir("Basics")
 
@@ -228,17 +238,17 @@ def revisar_head(h: LectorHead, r: Reporte) -> None:
     if not t:
         r.add(FALTA, "<title>", "no title")
     elif len(t) > 60:
-        r.add(REVISAR, "<title>", f"{len(t)} characters; Google truncates near 60")
+        r.add(REVISAR, "<title>", f"{len(t)} characters; review title width on target devices")
     else:
         r.add(OK, "<title>", f"{len(t)} characters")
 
     d = h.metas.get("description", "").strip()
     if not d:
-        r.add(FALTA, "description", "this is the text people read in the results")
+        r.add(FALTA, "description", "missing candidate for the search snippet")
     elif len(d) < 70:
         r.add(REVISAR, "description", f"{len(d)} characters; too short (120-160 works well)")
     elif len(d) > 165:
-        r.add(REVISAR, "description", f"{len(d)} characters; gets cut past 160")
+        r.add(REVISAR, "description", f"{len(d)} characters; review snippet fit on target devices")
     else:
         r.add(OK, "description", f"{len(d)} characters")
 
@@ -247,15 +257,15 @@ def revisar_head(h: LectorHead, r: Reporte) -> None:
         r.add(FALTA, "canonical", "without it, every URL variant competes with itself")
     else:
         href = canonical.get("href", "")
-        estado = OK if href.startswith("http") else REVISAR
+        estado = OK if url_http_absoluta(href) else REVISAR
         nota = href if estado == OK else f"{href} — must be absolute"
         r.add(estado, "canonical", nota)
 
     robots = h.metas.get("robots", "")
     if "noindex" in robots.lower():
-        r.add(REVISAR, "meta robots", f"{robots} — this page is NOT indexed")
+        r.add(REVISAR, "meta robots", f"{robots} — requests exclusion from indexing")
     else:
-        r.add(OK if robots else INFO, "meta robots", robots or "absent (indexed by default)")
+        r.add(OK if robots else INFO, "meta robots", robots or "absent (no meta restriction detected)")
 
     tc = h.metas.get("theme-color", "")
     r.add(OK if tc else INFO, "theme-color", tc or "paints the mobile browser bar")
@@ -274,19 +284,16 @@ def revisar_head(h: LectorHead, r: Reporte) -> None:
         v = h.metas.get(etiqueta, "").strip()
         if v:
             recorte = v if len(v) <= 70 else v[:67] + "…"
-            r.add(OK, etiqueta, recorte)
+            estado = REVISAR if etiqueta == "og:url" and not url_http_absoluta(v) else OK
+            r.add(estado, etiqueta, recorte if estado == OK else f"{recorte} — must be absolute")
         else:
             r.add(FALTA if obligatoria else INFO, etiqueta, "")
-
-    og_url = h.metas.get("og:url", "")
-    if og_url and not og_url.startswith("http"):
-        r.add(REVISAR, "og:url is relative", f"{og_url} — must be absolute")
 
     og_img = h.metas.get("og:image", "").strip()
     if not og_img:
         r.add(FALTA, "og:image", "without it the link shows up as a grey rectangle")
-    elif not og_img.startswith("http"):
-        r.add(REVISAR, "og:image", f"{og_img} — relative; WhatsApp and Facebook discard it")
+    elif not url_http_absoluta(og_img):
+        r.add(REVISAR, "og:image", f"{og_img} — expected an absolute HTTP(S) image URL")
     else:
         r.add(OK, "og:image", og_img)
 
@@ -440,7 +447,7 @@ def revisar_red(base: str, h: LectorHead, cabeceras: dict, r: Reporte) -> None:
 
     # --- The og:image really exists ----------------------------------------
     og_img = h.metas.get("og:image", "")
-    if og_img.startswith("http"):
+    if url_http_absoluta(og_img):
         r.abrir("The og:image")
         status, cab_img, _, _ = pedir(og_img, metodo="HEAD")
         if status != 200:

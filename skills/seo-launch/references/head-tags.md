@@ -13,9 +13,9 @@ Everything that goes in the head, what each tag does, and the mistakes that prod
 <meta name="description" content="Freight, storage and crossdock from any state to the northeast border. Quotes the same day.">
 ```
 
-**`<title>` — the searched words go first, under ~60 characters.** Google truncates around 60 and cuts the tail, which is where the brand usually sits. One title per page: repeating the same one across the site makes every page compete for the same query. The pattern that survives truncation is `Specific thing | Brand`.
+**`<title>` — the searched words go first, under ~60 characters.** Use 60 as an editorial target. [Google fits titles to device width](https://developers.google.com/search/docs/appearance/title-link). One title per page: repeating the same one across the site makes every page compete for the same query. The pattern that survives truncation is `Specific thing | Brand`.
 
-**`description` — 120 to 160 characters.** It does not influence ranking; it is the text the user reads in the results and it is what decides the click. Under 70 characters wastes the space; past 165 it gets cut. Write it per page. When it is auto-generated from a template, check what it produces: a description built from the site name alone says nothing about the page.
+**`description` — 120 to 160 characters.** Treat this range as an editorial starting point. [Google can generate different snippets](https://developers.google.com/search/docs/appearance/snippet) from page content depending on the query. Review shorter descriptions for missing context and longer ones for truncation on narrow displays. Write it per page. When it is auto-generated from a template, check what it produces: a description built from the site name alone says nothing about the page.
 
 **`keywords` — Google stopped using it in 2009**, and Bing does not read it either. Not harmful; just do not let anyone believe it is doing work. If the client asks for it, add it and say what it is worth.
 

@@ -246,7 +246,7 @@ describe('the sweep on fixture projects', () => {
         advisories: { 'guzzlehttp/guzzle': [{ title: 'Host bypass', cve: 'CVE-2026-0001', affectedVersions: '<7.15.2', link: 'https://example.test' }] },
         abandoned: {},
       });
-      put(bin, 'composer', `#!/bin/sh\necho '${payload}'\nexit 1\n`);
+      put(bin, 'composer', `#!/bin/sh\nfor flag in --no-plugins --no-scripts --locked; do\n  case " $* " in *" $flag "*) ;; *) exit 2 ;; esac\ndone\necho '${payload}'\nexit 1\n`);
       execFileSync('chmod', ['+x', path.join(bin, 'composer')]);
       const env = { ...process.env, PATH: `${bin}${path.delimiter}${process.env.PATH}` };
       const result = JSON.parse(run([SCRIPT, project, '--json'], { env }).stdout);

@@ -47,6 +47,8 @@ Respond in the user's language. This skill is written in English for portability
 
    Then, separately: matches discarded and the one-line reason for each group (so the owner can see they were read, not skipped); `composer audit` advisories; and a short **Not covered** list (below). Severity is what an attacker gets and how hard it is to get: High is account takeover, data exposure, arbitrary file write or code execution behind at most one real hurdle; Medium is bounded impact or several conditions; Low is limited impact.
 
+   If composer.lock is missing, Composer is unavailable, the audit failed or --sin-composer was used, label dependency advisories **unverified** and state the reason. Continue the static review. Never create a lock file during a read-only sweep.
+
 6. **Stop.** Present the report and what you would change. Do not start fixing.
 
 ### Checking a live server
