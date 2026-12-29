@@ -1,3 +1,19 @@
+# Session checkpoint — 2026-12-28
+
+## AISkills 1.35.0 published
+
+Codex · GPT-6 · 2026-12-28. Live. [v1.35.0](https://github.com/macCesar/aiskills/releases/tag/v1.35.0) is a stable public release. The annotated tag and main point to `5bda4f220bf74a96993e103555ea54ef9f0fb28f`. The plugin manifest served from main matches 1.35.0. [Publish to npm](https://github.com/macCesar/aiskills/actions/runs/52435336850) succeeded on the tag push. Verified `@maccesar/aiskills@1.35.0` on npm latest, including gitHead, all 195 archived files and both digests. The downloaded archive matches the local build byte for byte. SHA-1 `c624358d088d6632c3cdefc8b957223d2f09b33b`.
+
+AISkills ships template-to-blade and the repo-release guard for native Titanium modules. The Ubuntu job passed 246 tests and skipped the optional SVG export test, which passed locally. Both projects passed ESLint and the local suites with 473 TiTools and 247 AISkills tests. Package installs exposed the expected CLI and preserved the selected skill and Claude mirror on upgrade. The npm warning concerned normalization of the leading ./ in the bin path. The registry reports the expected executable. No repeat publication is needed. Client-side marketplace refresh depends on the installed client.
+
+## Release skill names and migration
+
+Codex · GPT-6. The maintainer requested immediate retirement of the previous release names. TiTools now exposes only `ti-module-release` for native Titanium ZIPs. AISkills keeps `repo-release` for general releases. Its target check stops before recovery or planning when a native Titanium platform manifest identifies the requested module. The retired names remain only as migration data, historical references or negative tests. No version bump, commit or publication was performed for this change.
+
+Shared engine parity verified in AISkills and TiTools. Both use `lib/config.js` for migration-only mappings and published fingerprints, `lib/skill-aliases.js` for managed selections, `lib/installer.js` for cleanup after installation, and `lib/commands/update.js` and `lib/sync-installed.js` to retain Claude mirrors across a rename. Both cover scoped updates, missing sources, customized copies and removal in `test/skill-aliases.test.js`, with package contents checked in `test/manifest.test.js`. The selection helpers, automatic sync and alias tests match byte for byte. The two CLI help messages, catalogs and release skills differ by product. AISkills checks routing in `test/repo-release.test.js`. TiTools verifies native ZIPs in `test/ti-module-release.test.js`.
+
+Independent runs of `node --test test/*.test.js` with isolated homes passed all 247 AISkills tests and 473 TiTools tests. ESLint passed in both. Verified migration from tagged AISkills 1.34.0 and TiTools 5.7.0 files to a single canonical skill and mirror in each isolated home. Local development links and both CLI lists confirmed. Homebrew Python with Pillow and librsvg ran both suites without skips. Image tests also passed with the default Xcode Python and user-installed Pillow. Existing edits, including the TiSynthEngine 2.1.0 documentation, were preserved.
+
 # Session checkpoint — 2026-12-14
 
 ## AISkills 1.34.0 published
