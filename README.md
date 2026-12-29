@@ -80,6 +80,7 @@ All three platforms use the same Agent Skills format: a `SKILL.md` file with YAM
 | session-log                | Project            | Convention + 3 A/B rounds                       | 2 files              |
 | handoff                    | Project            | Disposable handoff after `/clear`               | 1 file               |
 | technical-demo-videos      | Video Production   | Reproducible macOS technical demos              | 9 guides + 4 scripts |
+| template-to-blade          | Laravel / Blade    | HTML themes, Tailwind v4 and AdminKit sections  | 1 guide              |
 | repo-release               | Publishing         | Portable, confirmation-gated workflow           | 4 guides + npm verifier |
 | seo-launch                 | Web / SEO          | Head tags, share cards, server files            | 5 files              |
 | npm-supply-chain           | npm / CI           | npm and GitHub changelogs, 2025–2026            | 5 files              |
