@@ -2,6 +2,8 @@
 
 ## Inspect without changing state
 
+Apply the [release target check](../SKILL.md#check-the-release-target-first) before recovery or version detection. Stop for native Titanium module ZIPs and recommend `$titools:ti-module-release`.
+
 Use the user's language for the conversation and follow language switches. If unclear, use the README language, then English. Write all project artifacts in the language of the README prose unless overridden. Break ties using CHANGELOG and recent commit subjects. Flag an English fallback if still unclear.
 
 Read project instructions, release requirements and current status. Use the existing checkout. Inspect `git status --porcelain -uall`, staged and unstaged diffs, untracked contents, branch, HEAD, remote URLs, default branch and local/remote reachability. Stop on conflicts or a merge or rebase in progress. Defer even fetches, builds and generated files until approval.
