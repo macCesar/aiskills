@@ -4,6 +4,28 @@ All notable changes to this project will be documented in this file.
 
 ## [Unreleased]
 
+## [1.35.0] - 2026-12-28
+
+### Added
+
+- Add `template-to-blade` for converting HTML themes into
+  reusable Laravel Blade components, Tailwind CSS v4 layouts
+  and editable AdminKit sections.
+- Detect native Titanium modules before planning a repository
+  release and recommend the TiTools `ti-module-release` skill.
+
+### Changed
+
+- Clarify that `repo-release` supports GitHub releases
+  with or without npm publication.
+- Preserve existing skill selections and customized copies
+  during installation upgrades.
+
+### Removed
+
+- Retire the deprecated `release` alias.
+  Use `repo-release` instead.
+
 ## [1.34.0] - 2026-12-14
 
 ### Added

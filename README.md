@@ -115,7 +115,9 @@ The workstation geometry and temporary-copy directory are configuration, not ass
 
 ## Explicit-only repo-release skill
 
-End-to-end release janitor that works across project types: npm, Titanium (`tiapp.xml`), Composer, Cargo, CocoaPods, or versionless (git-tag-only) repos. **Designed for a dirty working tree** — it groups your uncommitted work into semantic commits, then ships the release on top.
+Use `$repo-release` for general repositories, including npm, Titanium apps (`tiapp.xml`), Composer, Cargo, CocoaPods and repositories versioned by Git tags alone.
+
+For native Titanium modules, use `$titools:ti-module-release` to build and publish the platform ZIPs. If `repo-release` detects a native module manifest, it stops before planning a release.
 
 Unlike the other skills, `repo-release` is never supposed to activate merely because a repository looks ready. Name it explicitly:
 
@@ -172,10 +174,7 @@ Before approval, review the complete public title and body, test and build plan,
 
 For public npm packages, the [read-only verifier](skills/repo-release/references/publication.md#npm-verification) compares the registry version, distribution tag, available commit, archive digests and files with the approved build. It retries delayed reads for up to ten minutes by default. A timeout leaves verification pending and never triggers another publish. Python 3 is optional. The same checks can be performed manually.
 
-Distribution note:
-- The deprecated `release` alias continues to forward to `repo-release`, including existing bump arguments. Install either spelling through the canonical menu entry. Updating preserves the selected skills and installs both names. The alias stays available through all patch and minor releases until new features or skills warrant a major AISkills release. A modified or unrelated copy at a migration path is preserved and reported. If an older updater installed only the forwarding entry, run `aiskills update` with the current CLI to restore the pair.
-- The release workflow now ships through both installation options as one Agent Skill. An unmodified copy of the former Claude-only `commands/release.md` is removed automatically on the next `aiskills update` or `aiskills install`.
-- If npm updates before an enabled Claude marketplace cache, the CLI keeps the old plugin command as the temporary `/release` provider and suppresses the new same-name mirror rather than creating a duplicate. Refresh with `/plugin marketplace update maccesar-aiskills`, run `aiskills install`, then `/reload-plugins` to finish the handoff to the skill.
+Run `aiskills update` to migrate existing installations. The installer preserves your selection and reports modified copies for manual review. Refresh the Claude marketplace plugin if it still shows an older name.
 
 ## How skills work
 
